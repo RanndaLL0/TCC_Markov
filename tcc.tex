@@ -158,16 +158,107 @@ Este documento apresenta a proposta inicial do Trabalho de Conclusão de Curso (
 \chapter{Introdução}
 \label{cap:introducao}
 
-A introdução deve apresentar o tema do trabalho de forma clara e objetiva, situando o leitor no contexto
-da pesquisa. Neste capítulo, são apresentados o contexto no qual o problema se insere, a justificativa para a realização do estudo e os objetivos que norteiam o desenvolvimento do trabalho.
+Este capítulo introduz o tema central da pesquisa, abordando a maturidade do Bitcoin e sua relação com a dinâmica macroeconômica atual. A partir dessa 
+contextualização, são detalhados o problema de pesquisa, a justificativa do estudo e as hipóteses que fundamentam o desenvolvimento deste trabalho.
 
 % ---------------------------------------------------------------
 \section{Contexto}
 \label{sec:contexto}
 
-Apresente o cenário que originou o problema, ressaltando fatos, indicadores e lacunas identificadas na área de estudo. O contexto deve situar o leitor sobre o estado atual do tema, mostrando a relevância do assunto para a Computação e para a sociedade.
+Conforme observado por \citeonline{CHUEN}, a próxima geração de sistemas monetários está intrinsecamente ligada ao avanço tecnológico. Nas últimas décadas, 
+o cenário financeiro testemunhou o surgimento de diversas modalidades inovadoras de transações digitais. Esses sistemas de pagamentos alternativos apresentam 
+um crescimento contínuo, consolidando plataformas como PayPal, Apple Pay e Google Wallet como pilares da economia digital contemporânea.
 
-Descreva o ambiente ou domínio em que o problema ocorre, utilizando dados e referências que comprovem a existência do problema. Explique quem são os principais afetados e quais são as consequências de não resolvê-lo.
+Segundo Chuen (2024, p.4-5), existem diversas forças socioeconômicas que impulsionam a demanda por moedas alternativas:
+\begin{citacao}
+    \begin{itemize}
+        \item (a) Localismo: ao promover o comércio comunitário [...]; 
+	    \item (b) Tecnologia: tornou-se muito mais fácil de usar com softwares aprimorados [...]; 
+	    \item (c) Economia Política: há desilusão sobre a alta remuneração de CEOs e banqueiros [...]; 
+	    \item (d) Ambientalismo: existem preocupações ecológicas [...]; 
+        \item (e) Ineficiências: os serviços financeiros estão superfaturados [...];
+	    \item (f) Liberdade Financeira: algumas moedas digitais [...] têm a vantagem de transferir valor através da Internet onde o controle é fraco; 
+	    \item (g) Especulação: compradores de algumas moedas digitais [...] estão antecipando uma valorização de preço. \cite[p. 4-5]{CHUEN}  
+    \end{itemize}
+\end{citacao}
+
+\subsection{Criptomoedas}
+\label{subsec:criptomoedas}
+
+As criptomoedas representam uma evolução do conceito de dinheiro eletrônico, fundamentando-se na arquitetura \textit{peer-to-peer} (ponto a ponto). 
+Essa estrutura permite que transações financeiras sejam realizadas diretamente entre as partes, prescindindo da intermediação de instituições bancárias 
+tradicionais \cite{CHUEN}. O Bitcoin, como pioneiro desta classe de ativos, exemplifica uma trajetória de valorização sem precedentes: de um ativo inicialmente 
+insignificante, o mercado de criptoativos atingiu a marca de USD 3,8 trilhões em janeiro de 2025, com a cotação do Bitcoin superando USD 111.000, apesar de sua 
+característica volatilidade \cite{CHEN}.
+
+Atualmente, as aplicações das criptomoedas transcendem o simples armazenamento de valor, abrangendo áreas como remessas globais, bolsas descentralizadas, 
+jogos digitais e contratos digitais \cite{CHUEN}. Contudo, a identificação dos vetores que impulsionam essas mudanças de preço permanece um desafio. 
+A dinâmica desses ativos é influenciada por um ecossistema multifacetado que envolve desde atualizações tecnológicas e marcos regulatórios até políticas 
+monetárias e a própria psicologia comportamental dos investidores \cite{CHEN}. 
+
+Sob a ótica macroeconômica, \citeonline{BENJAMIN} investigou as relações de causalidade do Bitcoin e identificou que variações no preço do ativo precedem 
+mudanças nas expectativas de inflação futura (\textit{forward inflation rates}). É importante notar que a recíproca não foi verificada, sugerindo que o mercado 
+de criptoativos atua como um indicador antecipado, mas não é necessariamente afetado pelas estimativas inflacionárias vigentes. O estudo conclui, ainda, que 
+existem evidências robustas de que crescimentos inesperados no preço do Bitcoin estão associados a aumentos significativos e persistentes nas taxas de inflação 
+esperadas.
+
+\section{Justificativa}
+\label{sec:justificativa}
+
+Estudos seminais na literatura financeira, como o de \citeonline{URQUHART}, apresentaram evidências de que os retornos das séries temporais do Bitcoin 
+possuíam um comportamento próximo ao aleatório, sugerindo uma ineficiência de mercado em seus estágios iniciais. Contudo, 
+pesquisas mais recentes indicam uma mudança nessa dinâmica. \citeonline{NASCIMENTO} demonstra que as séries temporais de criptoativos possuem, de fato, 
+memória de longo alcance. Além de comprovar a existência dessa dependência temporal, o referido estudo identifica as ordens de Cadeias de Markov que apresentam 
+o melhor desempenho preditivo, utilizando métricas robustas como \textit{Root Mean Square Error} (RMSE), \textit{Mean Absolute Error} (MAE) e 
+\textit{Mean Absolute Percentage Error} (MAPE), as quais garantem a validade dos resultados independentemente da escala dos conjuntos de dados.
+
+No que tange à periodicidade dos dados, \citeonline{NASCIMENTO} fundamenta sua análise em preços de fechamento diários, calculados por meio do retorno 
+logarítmico $\log(Z_t) - \log(Z_{t-1})$. De forma semelhante, \citeonline{ARAUJO} utiliza a mesma metodologia de retornos, porém aplicada a intervalos de 
+fechamento de uma hora. 
+
+A presente pesquisa justifica-se pela proposta de transpor essa análise para uma granularidade de alta frequência: intervalos de cinco minutos. Esta escala 
+é estratégica por dois motivos centrais: primeiro, permite investigar se a previsibilidade estatística e a memória do ativo se sustentam na microestrutura do 
+mercado; segundo, fornece o volume de dados necessário para a implementação de modelos estocásticos mais complexos, como Cadeias de Markov de ordens superiores
+e Modelos Ocultos de Markov (HMM). O objetivo é verificar se esses modelos são capazes de prever a direção do preço (alta ou baixa) com precisão superior ao 
+acaso em janelas de tempo reduzidas.
+
+\section{Hipótese}
+
+A hipótese principal deste trabalho é que a sequência de movimentos do Bitcoin,
+em intervalos de 5 minutos, apresenta dependência temporal suficiente para que uma
+Cadeia de Markov estime probabilidades de transição capazes de prever a direção
+do próximo movimento com desempenho superior a modelos de referência empíricos, 
+especificamente os modelos aleatório e de persistência.
+
+Além disso, postulamos que a um Modelo Oculto de Markov (HMM) apresentará resultados preditivos superiores
+aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados latentes (não observáveis) (Referencia).
+
+Enquanto a literatura aponta que o Bitcoin e outras criptomoedas exibem dependência
+temporal acentuada em janelas diárias \cite{NASCIMENTO}, este estudo busca
+verificar se tal comportamento persiste em escalas intradia. Adicionalmente, 
+pretende-se identificar a partir de qual ordem da Cadeia de Markov essa dependência 
+se torna estatisticamente relevante para a previsão.
+
+% ---------------------------------------------------------------
+\section{Objetivo}
+\label{sec:objetivo}
+
+\subsection{Objetivo principal}
+
+Avaliar a eficácia de Cadeias de Markov de ordem superior na predição do comportamento direcional do Bitcoin 
+em janelas de cinco minutos, comparando seu desempenho preditivo com modelos 
+de referência (aleatório e de persistência) e com Modelos Ocultos de Markov (HMM).
+
+\subsection{Objetivos secundários}
+
+\begin{enumerate}
+    \item Realizar a coleta e o pré-processamento de dados históricos de cotação do Bitcoin em janelas de cinco minutos;
+    \item Calcular os retornos logarítmicos da série temporal para extrair as informações de variação e volatilidade;
+    \item Estabelecer e aplicar um critério de discretização em um alfabeto binário para representar os movimentos direcionais do ativo;
+    \item Implementar e treinar modelos de Cadeias de Markov de diferentes ordens, visando identificar a partir de qual ordem a dependência temporal se torna estatisticamente relevante;;
+    \item Desenvolver e treinar um Modelo Oculto de Markov (HMM) para inferir a influência de estados latentes no comportamento do preço.
+    \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório e de persistência).
+\end{enumerate}
 
 \vspace{0.3cm}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%

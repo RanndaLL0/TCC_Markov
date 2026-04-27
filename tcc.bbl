@@ -5,26 +5,55 @@
 \providecommand{\abntbstabout}[1]{}
 \abntbstabout{v-1.9.7 }
 
-\bibitem[Kang, Ryu e Webb 2025]{Kang2025}
-\abntrefinfo{Kang, Ryu e Webb}{KANG; RYU; WEBB}{2025}
-{KANG, D.; RYU, D.; WEBB, R.~I. Bitcoin as a financial asset: a survey.
-\emph{Financial Innovation}, v.~11, p.~101, 2025.}
+\bibitem[Araújo e Barbosa 2023]{ARAUJO}
+\abntrefinfo{Araújo e Barbosa}{ARAúJO; BARBOSA}{2023}
+{ARAúJO, T.; BARBOSA, P. Reconstructing cryptocurrency processes via markov chains.
+\emph{arXiv preprint arXiv:2308.07626}, 2023.
+Dispon{\'\i}vel em: \url{https://doi.org/10.48550/arXiv.2308.07626}.}
+
+\bibitem[Blau, Griffith e Whitby 2021]{BENJAMIN}
+\abntrefinfo{Blau, Griffith e Whitby}{BLAU; GRIFFITH; WHITBY}{2021}
+{BLAU, B.~M.; GRIFFITH, T.~G.; WHITBY, R.~J. Inflation and bitcoin: A descriptive time-series analysis.
+\emph{Economics Letters}, v.~203, p. 109848, 2021.
+ISSN 0165-1765.
+Dispon{\'\i}vel em: \url{https://www.sciencedirect.com/science/article/pii/S0165176521001257}.}
+
+\bibitem[Chen 2025]{CHEN}
+\abntrefinfo{Chen}{CHEN}{2025}
+{CHEN, Z. From disruption to integration: Cryptocurrency prices, financial fluctuations, and macroeconomy.
+\emph{Journal of Risk and Financial Management}, v.~18, n.~7, 2025.
+ISSN 1911-8074.
+Dispon{\'\i}vel em: \url{https://www.mdpi.com/1911-8074/18/7/360}.}
+
+\bibitem[Chuen 2024]{CHUEN}
+\abntrefinfo{Chuen}{CHUEN}{2024}
+{CHUEN, D. L.~K. \emph{Handbook of Digital Currency: Bitcoin, Innovation, Financial Instruments, and Big Data}. San Diego: Academic Press, 2024.}
+
+\bibitem[Nascimento et al. 2023]{NASCIMENTO}
+\abntrefinfo{Nascimento et al.}{NASCIMENTO et al.}{2023}
+{NASCIMENTO, K. K. F.~d. et al. Extracting rules via markov chains for cryptocurrencies returns forecasting.
+\emph{Computational Economics}, v.~61, n.~3, p. 1095--1114, 2023.
+ISSN 1572-9974.
+Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s10614-022-10237-7}.}
 
 \bibitem[Pressman e Maxim 2016]{Pressman2016}
 \abntrefinfo{Pressman e Maxim}{PRESSMAN; MAXIM}{2016}
-{PRESSMAN, R.~S.; MAXIM, B.~R. \emph{Engenharia de Software: uma abordagem
-  profissional}. 8. ed. Porto Alegre: McGraw-Hill, 2016.}
+{PRESSMAN, R.~S.; MAXIM, B.~R. \emph{Engenharia de Software: uma abordagem profissional}. 8. ed. Porto Alegre: McGraw-Hill, 2016.}
 
 \bibitem[Silva e Santos 2022]{Silva2022}
 \abntrefinfo{Silva e Santos}{SILVA; SANTOS}{2022}
-{SILVA, J.~C.; SANTOS, M.~A. Aplicação de técnicas formais na validação de
-  sistemas distribuídos.
-\emph{Revista Brasileira de Computação Aplicada}, v.~14, n.~2, p. 45--58,
-  2022.}
+{SILVA, J.~C.; SANTOS, M.~A. Aplicação de técnicas formais na validação de sistemas distribuídos.
+\emph{Revista Brasileira de Computação Aplicada}, v.~14, n.~2, p. 45--58, 2022.}
+
+\bibitem[Urquhart 2016]{URQUHART}
+\abntrefinfo{Urquhart}{URQUHART}{2016}
+{URQUHART, A. The inefficiency of bitcoin.
+\emph{Economics Letters}, v.~148, p. 80--82, 2016.
+ISSN 0165-1765.
+Dispon{\'\i}vel em: \url{https://www.sciencedirect.com/science/article/pii/S0165176516303640}.}
 
 \bibitem[Wazlawick 2020]{Wazlawick2020}
 \abntrefinfo{Wazlawick}{WAZLAWICK}{2020}
-{WAZLAWICK, R.~S. \emph{Metodologia de Pesquisa para Ciência da Computação}.
-  3. ed. Rio de Janeiro: Elsevier, 2020.}
+{WAZLAWICK, R.~S. \emph{Metodologia de Pesquisa para Ciência da Computação}. 3. ed. Rio de Janeiro: Elsevier, 2020.}
 
 \end{thebibliography}
