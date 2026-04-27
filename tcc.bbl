@@ -1,0 +1,30 @@
+\providecommand{\abntreprintinfo}[1]{%
+ \citeonline{#1}}
+\setlength{\labelsep}{0pt}\begin{thebibliography}{}
+\providecommand{\abntrefinfo}[3]{}
+\providecommand{\abntbstabout}[1]{}
+\abntbstabout{v-1.9.7 }
+
+\bibitem[Kang, Ryu e Webb 2025]{Kang2025}
+\abntrefinfo{Kang, Ryu e Webb}{KANG; RYU; WEBB}{2025}
+{KANG, D.; RYU, D.; WEBB, R.~I. Bitcoin as a financial asset: a survey.
+\emph{Financial Innovation}, v.~11, p.~101, 2025.}
+
+\bibitem[Pressman e Maxim 2016]{Pressman2016}
+\abntrefinfo{Pressman e Maxim}{PRESSMAN; MAXIM}{2016}
+{PRESSMAN, R.~S.; MAXIM, B.~R. \emph{Engenharia de Software: uma abordagem
+  profissional}. 8. ed. Porto Alegre: McGraw-Hill, 2016.}
+
+\bibitem[Silva e Santos 2022]{Silva2022}
+\abntrefinfo{Silva e Santos}{SILVA; SANTOS}{2022}
+{SILVA, J.~C.; SANTOS, M.~A. Aplicação de técnicas formais na validação de
+  sistemas distribuídos.
+\emph{Revista Brasileira de Computação Aplicada}, v.~14, n.~2, p. 45--58,
+  2022.}
+
+\bibitem[Wazlawick 2020]{Wazlawick2020}
+\abntrefinfo{Wazlawick}{WAZLAWICK}{2020}
+{WAZLAWICK, R.~S. \emph{Metodologia de Pesquisa para Ciência da Computação}.
+  3. ed. Rio de Janeiro: Elsevier, 2020.}
+
+\end{thebibliography}
