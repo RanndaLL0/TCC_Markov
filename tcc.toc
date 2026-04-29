@@ -4,31 +4,28 @@
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
 \contentsline {chapter}{\chapternumberline {1}\MakeTextUppercase []{Introdução}}{4}{chapter.1}%
-\contentsline {section}{\numberline {1.1}Contexto}{4}{section.1.1}%
-\contentsline {subsection}{\numberline {1.1.1}Criptomoedas}{4}{subsection.1.1.1}%
-\contentsline {section}{\numberline {1.2}Justificativa}{5}{section.1.2}%
-\contentsline {section}{\numberline {1.3}Hipótese}{6}{section.1.3}%
-\contentsline {section}{\numberline {1.4}Objetivo}{6}{section.1.4}%
-\contentsline {subsection}{\numberline {1.4.1}Objetivo principal}{6}{subsection.1.4.1}%
-\contentsline {subsection}{\numberline {1.4.2}Objetivos secundários}{6}{subsection.1.4.2}%
-\contentsline {section}{\numberline {1.5}Justificativa}{7}{section.1.5}%
-\contentsline {section}{\numberline {1.6}Objetivo}{8}{section.1.6}%
-\contentsline {subsection}{\numberline {1.6.1}Objetivo principal}{8}{subsection.1.6.1}%
-\contentsline {subsection}{\numberline {1.6.2}Objetivos secundários}{8}{subsection.1.6.2}%
+\contentsline {section}{\numberline {1.1}Hipótese}{6}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Objetivo}{6}{section.1.2}%
+\contentsline {subsection}{\numberline {1.2.1}Objetivo principal}{6}{subsection.1.2.1}%
+\contentsline {subsection}{\numberline {1.2.2}Objetivos secundários}{6}{subsection.1.2.2}%
+\contentsline {section}{\numberline {1.3}Justificativa}{8}{section.1.3}%
+\contentsline {section}{\numberline {1.4}Objetivo}{8}{section.1.4}%
+\contentsline {subsection}{\numberline {1.4.1}Objetivo principal}{8}{subsection.1.4.1}%
+\contentsline {subsection}{\numberline {1.4.2}Objetivos secundários}{8}{subsection.1.4.2}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{9}{chapter.2}%
-\contentsline {section}{\numberline {2.1}Referencial teórico}{9}{section.2.1}%
-\contentsline {section}{\numberline {2.2}Bitcoin}{9}{section.2.2}%
-\contentsline {section}{\numberline {2.3}Metodologia da pesquisa bibliográfica}{9}{section.2.3}%
-\contentsline {section}{\numberline {2.4}Fundamentos}{9}{section.2.4}%
-\contentsline {section}{\numberline {2.5}Trabalhos relacionados}{10}{section.2.5}%
-\contentsline {subsection}{\numberline {2.5.1}Trabalho 1: [Título do trabalho]}{10}{subsection.2.5.1}%
-\contentsline {subsection}{\numberline {2.5.2}Trabalho 2: [Título do trabalho]}{11}{subsection.2.5.2}%
-\contentsline {subsection}{\numberline {2.5.3}Trabalho 3: [Título do trabalho]}{11}{subsection.2.5.3}%
+\contentsline {chapter}{\chapternumberline {2}\MakeTextUppercase []{Revisão Bibliográfica}}{10}{chapter.2}%
+\contentsline {section}{\numberline {2.1}Referencial teórico}{10}{section.2.1}%
+\contentsline {section}{\numberline {2.2}Bitcoin}{10}{section.2.2}%
+\contentsline {section}{\numberline {2.3}Metodologia da pesquisa bibliográfica}{10}{section.2.3}%
+\contentsline {section}{\numberline {2.4}Fundamentos}{10}{section.2.4}%
+\contentsline {section}{\numberline {2.5}Trabalhos relacionados}{11}{section.2.5}%
+\contentsline {subsection}{\numberline {2.5.1}Trabalho 1: [Título do trabalho]}{11}{subsection.2.5.1}%
+\contentsline {subsection}{\numberline {2.5.2}Trabalho 2: [Título do trabalho]}{12}{subsection.2.5.2}%
+\contentsline {subsection}{\numberline {2.5.3}Trabalho 3: [Título do trabalho]}{12}{subsection.2.5.3}%
 \setlength {\cftchapterindent }{0em} \setlength {\cftchapternumwidth }{\cftlastnumwidth }
-\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Desenvolvimento}}{12}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Solução proposta}{12}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Cronograma de trabalho}{12}{section.3.2}%
+\contentsline {chapter}{\chapternumberline {3}\MakeTextUppercase []{Desenvolvimento}}{13}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Solução proposta}{13}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Cronograma de trabalho}{13}{section.3.2}%
 \vspace {\cftbeforechapterskip }
 \setlength {\cftchapterindent }{\cftlastnumwidth } \setlength {\cftchapternumwidth }{2em}
-\contentsline {chapter}{\MakeTextUppercase []{Refer\^encias}}{14}{section*.7}%
+\contentsline {chapter}{\MakeTextUppercase []{Refer\^encias}}{15}{section*.7}%

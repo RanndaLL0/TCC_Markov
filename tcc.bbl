@@ -29,12 +29,28 @@ Dispon{\'\i}vel em: \url{https://www.mdpi.com/1911-8074/18/7/360}.}
 \abntrefinfo{Chuen}{CHUEN}{2024}
 {CHUEN, D. L.~K. \emph{Handbook of Digital Currency: Bitcoin, Innovation, Financial Instruments, and Big Data}. San Diego: Academic Press, 2024.}
 
+\bibitem[Makarov e Schoar 2022]{MAKAROV2022}
+\abntrefinfo{Makarov e Schoar}{MAKAROV; SCHOAR}{2022}
+{MAKAROV, I.; SCHOAR, A. Cryptocurrencies and decentralized finance (defi).
+\emph{SSRN Electronic Journal}, 01 2022.}
+
+\bibitem[Malekinezhad e Rafati 2026]{malekinezhad2026}
+\abntrefinfo{Malekinezhad e Rafati}{MALEKINEZHAD; RAFATI}{2026}
+{MALEKINEZHAD, H.; RAFATI, R. \emph{Markov and Hidden Markov Models for Regime Detection in Cryptocurrency Markets: Evidence from Bitcoin (2024--2026)}. Preprints.org, 2026.
+Preprint, Acesso em: 29 abr. 2026.
+Dispon{\'\i}vel em: \url{https://doi.org/10.20944/preprints202603.0831.v1}.}
+
 \bibitem[Nascimento et al. 2023]{NASCIMENTO}
 \abntrefinfo{Nascimento et al.}{NASCIMENTO et al.}{2023}
 {NASCIMENTO, K. K. F.~d. et al. Extracting rules via markov chains for cryptocurrencies returns forecasting.
 \emph{Computational Economics}, v.~61, n.~3, p. 1095--1114, 2023.
 ISSN 1572-9974.
 Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s10614-022-10237-7}.}
+
+\bibitem[Petukhina, Reule e Härdle 2021]{Petukhina2021}
+\abntrefinfo{Petukhina, Reule e Härdle}{PETUKHINA; REULE; HäRDLE}{2021}
+{PETUKHINA, A.~A.; REULE, R. C.~G.; HäRDLE, W.~K. Rise of the machines? intraday high-frequency trading patterns of cryptocurrencies.
+\emph{The European Journal of Finance}, Routledge, v.~27, n.~1-2, 2021.}
 
 \bibitem[Pressman e Maxim 2016]{Pressman2016}
 \abntrefinfo{Pressman e Maxim}{PRESSMAN; MAXIM}{2016}
@@ -44,6 +60,10 @@ Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s10614-022-10237-7}.}
 \abntrefinfo{Silva e Santos}{SILVA; SANTOS}{2022}
 {SILVA, J.~C.; SANTOS, M.~A. Aplicação de técnicas formais na validação de sistemas distribuídos.
 \emph{Revista Brasileira de Computação Aplicada}, v.~14, n.~2, p. 45--58, 2022.}
+
+\bibitem[Silva et al. 2021]{Silva2021}
+\abntrefinfo{Silva et al.}{SILVA et al.}{2021}
+{SILVA, L. P.~Q. et al. Utilizando hmm para previsão de preço e estratégia de investimento em criptomoedas bitcoin. In:  \emph{Anais do 4º Workshop em Blockchain: Teoria, Tecnologias e Aplicações (WBLOCKCHAIN)}. Porto Alegre: SBC, 2021. p. 134--147.}
 
 \bibitem[Urquhart 2016]{URQUHART}
 \abntrefinfo{Urquhart}{URQUHART}{2016}

@@ -63,7 +63,7 @@
 % ---------------------------------------------------------------
 % INFORMAÇÕES DO DOCUMENTO
 % ---------------------------------------------------------------
-\titulo{Previsão Direcional do Bitcoin em Janelas de 5 Minutos Utilizando Cadeias de Markov}
+\titulo{Previsão Direcional do Bitcoin em Janelas de Cinco Minutos Utilizando Cadeias de Markov}
 \autor{Felipe Ramos Victor}
 \autor{Kaue Oliveira dos Anjos \and Felipe Ramos Victor}
 \local{São Paulo}
@@ -161,15 +161,11 @@ Este documento apresenta a proposta inicial do Trabalho de Conclusão de Curso (
 Este capítulo introduz o tema central da pesquisa, abordando a maturidade do Bitcoin e sua relação com a dinâmica macroeconômica atual. A partir dessa 
 contextualização, são detalhados o problema de pesquisa, a justificativa do estudo e as hipóteses que fundamentam o desenvolvimento deste trabalho.
 
-% ---------------------------------------------------------------
-\section{Contexto}
-\label{sec:contexto}
-
 Conforme observado por \citeonline{CHUEN}, a próxima geração de sistemas monetários está intrinsecamente ligada ao avanço tecnológico. Nas últimas décadas, 
 o cenário financeiro testemunhou o surgimento de diversas modalidades inovadoras de transações digitais. Esses sistemas de pagamentos alternativos apresentam 
-um crescimento contínuo, consolidando plataformas como PayPal, Apple Pay e Google Wallet como pilares da economia digital contemporânea.
+um crescimento contínuo, consolidando plataformas como \textit{PayPal}, \textit{Apple Pay} e \textit{Google Wallet} como pilares da economia digital contemporânea.
 
-Segundo Chuen (2024, p.4-5), existem diversas forças socioeconômicas que impulsionam a demanda por moedas alternativas:
+Segundo \citeonline[p. 4-5]{CHUEN}, existem diversas forças socioeconômicas que impulsionam a demanda por moedas alternativas:
 \begin{citacao}
     \begin{itemize}
         \item (a) Localismo: ao promover o comércio comunitário [...]; 
@@ -182,8 +178,12 @@ Segundo Chuen (2024, p.4-5), existem diversas forças socioeconômicas que impul
     \end{itemize}
 \end{citacao}
 
-\subsection{Criptomoedas}
-\label{subsec:criptomoedas}
+Dentre as diversas modalidades concebidas para mitigar as ineficiências do sistema tradicional e 
+atender aos anseios por liberdade financeira e oportunidades especulativas, as criptomoedas 
+consolidaram-se como a alternativa digital de maior adoção na sociedade. Conforme argumenta 
+\citeonline{MAKAROV2022}, esses ativos transcenderam seu nicho tecnológico inicial para se tornarem 
+um fenômeno financeiro global, materializando um novo paradigma de descentralização que atrai tanto investidores de varejo 
+quanto institucionais.
 
 As criptomoedas representam uma evolução do conceito de dinheiro eletrônico, fundamentando-se na arquitetura \textit{peer-to-peer} (ponto a ponto). 
 Essa estrutura permite que transações financeiras sejam realizadas diretamente entre as partes, prescindindo da intermediação de instituições bancárias 
@@ -202,36 +202,37 @@ de criptoativos atua como um indicador antecipado, mas não é necessariamente a
 existem evidências robustas de que crescimentos inesperados no preço do Bitcoin estão associados a aumentos significativos e persistentes nas taxas de inflação 
 esperadas.
 
-\section{Justificativa}
-\label{sec:justificativa}
-
 Estudos seminais na literatura financeira, como o de \citeonline{URQUHART}, apresentaram evidências de que os retornos das séries temporais do Bitcoin 
 possuíam um comportamento próximo ao aleatório, sugerindo uma ineficiência de mercado em seus estágios iniciais. Contudo, 
 pesquisas mais recentes indicam uma mudança nessa dinâmica. \citeonline{NASCIMENTO} demonstra que as séries temporais de criptoativos possuem, de fato, 
 memória de longo alcance. Além de comprovar a existência dessa dependência temporal, o referido estudo identifica as ordens de Cadeias de Markov que apresentam 
-o melhor desempenho preditivo, utilizando métricas robustas como \textit{Root Mean Square Error} (RMSE), \textit{Mean Absolute Error} (MAE) e 
-\textit{Mean Absolute Percentage Error} (MAPE), as quais garantem a validade dos resultados independentemente da escala dos conjuntos de dados.
+o melhor desempenho preditivo, utilizando métricas como \textit{Root Mean Square Error} (RMSE), \textit{Mean Absolute Error} (MAE) e 
+\textit{Mean Absolute Percentage Error} (MAPE), as quais garantem a validade dos resultados independentemente da escala dos conjuntos de dados. Estudos como o de \citeonline{Petukhina2021}
+apresentam que, por mais que modelos preditivos não dominem por completo o mercado de transações, estes possuem certa expressividade nas transações realizadas.
 
 No que tange à periodicidade dos dados, \citeonline{NASCIMENTO} fundamenta sua análise em preços de fechamento diários, calculados por meio do retorno 
 logarítmico $\log(Z_t) - \log(Z_{t-1})$. De forma semelhante, \citeonline{ARAUJO} utiliza a mesma metodologia de retornos, porém aplicada a intervalos de 
-fechamento de uma hora. 
+fechamento de uma hora. Em ambos os trabalhos, a discretização das variações é realizada por meio de um alfabeto que classifica diferentes comportamentos. 
+\citeonline{ARAUJO} utiliza um alfabeto de três caracteres, estabelecendo as seguintes classes: oscilações positivas, pequenas oscilações não significativas e 
+oscilações negativas. Por sua vez, \citeonline{NASCIMENTO} emprega alfabetos classificatórios de tamanhos distintos. Ambos os autores concluem que a utilização de 
+alfabetos com muitos caracteres gera inviabilidade estatística e impõe limites computacionais ao treinamento de modelos de predição baseados em Cadeias de Markov.
 
 A presente pesquisa justifica-se pela proposta de transpor essa análise para uma granularidade de alta frequência: intervalos de cinco minutos. Esta escala 
 é estratégica por dois motivos centrais: primeiro, permite investigar se a previsibilidade estatística e a memória do ativo se sustentam na microestrutura do 
-mercado; segundo, fornece o volume de dados necessário para a implementação de modelos estocásticos mais complexos, como Cadeias de Markov de ordens superiores
-e Modelos Ocultos de Markov (HMM). O objetivo é verificar se esses modelos são capazes de prever a direção do preço (alta ou baixa) com precisão superior ao 
-acaso em janelas de tempo reduzidas.
+mercado, segundo, fornece o volume de dados necessário para a implementação de modelos estocásticos mais complexos, como Cadeias de Markov de ordens superiores
+e Modelos Ocultos de Markov, no inglês, \textit{Hidden Markov Model} (HMM). A utilização de HMMs, em particular, traz o benefício de traduzir variações comportamentais
+para a compreensão de cenários de mercado não observáveis diretamente \cite{malekinezhad2026}.
 
 \section{Hipótese}
 
 A hipótese principal deste trabalho é que a sequência de movimentos do Bitcoin,
-em intervalos de 5 minutos, apresenta dependência temporal suficiente para que uma
+em intervalos de cinco minutos, apresenta dependência temporal suficiente para que uma
 Cadeia de Markov estime probabilidades de transição capazes de prever a direção
 do próximo movimento com desempenho superior a modelos de referência empíricos, 
 especificamente os modelos aleatório e de persistência.
 
-Além disso, postulamos que a um Modelo Oculto de Markov (HMM) apresentará resultados preditivos superiores
-aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados latentes (não observáveis) (Referencia).
+Além disso, postulamos que um Modelo HMM apresentará resultados preditivos superiores
+aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados latentes (não observáveis) \cite{Silva2021}.
 
 Enquanto a literatura aponta que o Bitcoin e outras criptomoedas exibem dependência
 temporal acentuada em janelas diárias \cite{NASCIMENTO}, este estudo busca
@@ -247,16 +248,16 @@ se torna estatisticamente relevante para a previsão.
 
 Avaliar a eficácia de Cadeias de Markov de ordem superior na predição do comportamento direcional do Bitcoin 
 em janelas de cinco minutos, comparando seu desempenho preditivo com modelos 
-de referência (aleatório e de persistência) e com Modelos Ocultos de Markov (HMM).
+de referência (aleatório e de persistência) e com o Modelo HMM.
 
 \subsection{Objetivos secundários}
 
 \begin{enumerate}
     \item Realizar a coleta e o pré-processamento de dados históricos de cotação do Bitcoin em janelas de cinco minutos;
     \item Calcular os retornos logarítmicos da série temporal para extrair as informações de variação e volatilidade;
-    \item Estabelecer e aplicar um critério de discretização em um alfabeto binário para representar os movimentos direcionais do ativo;
+    \item Estabelecer e aplicar um critério de discretização para representar de maneira classificatória os movimentos direcionais do ativo;
     \item Implementar e treinar modelos de Cadeias de Markov de diferentes ordens, visando identificar a partir de qual ordem a dependência temporal se torna estatisticamente relevante;;
-    \item Desenvolver e treinar um Modelo Oculto de Markov (HMM) para inferir a influência de estados latentes no comportamento do preço.
+    \item Desenvolver e treinar um Modelo HMM para inferir a influência de estados latentes no comportamento do preço.
     \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório e de persistência).
 \end{enumerate}
 
@@ -324,7 +325,8 @@ Exemplo: \textit{Desenvolver um sistema web para gerenciamento de tarefas acadê
 
 \subsection{Objetivos secundários}
 
-Os objetivos secundários são desdobramentos do objetivo principal. Eles descrevem as etapas ou ações necessárias para atingir o objetivo principal. Devem ser mensuráveis e verificáveis.
+Os objetivos secundários são desdobramentos do objetivo principal. 
+Eles descrevem as etapas ou ações necessárias para atingir o objetivo principal. Devem ser mensuráveis e verificáveis.
 
 \begin{enumerate}
     \item Realizar levantamento bibliográfico sobre [tema específico];
