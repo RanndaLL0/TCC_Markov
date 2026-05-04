@@ -1,0 +1,768 @@
+% ---------------------------------------------------------------
+% TEMPLATE TCC1 - SENAC SANTO AMARO
+% ---------------------------------------------------------------
+% Trabalho de Conclusão de Curso 1
+% Elaborado para apresentação da proposta inicial do TCC
+% Estrutura: 4 capítulos (Introdução, Revisão Bibliográfica,
+%            Desenvolvimento, Referências Bibliográficas)
+% ---------------------------------------------------------------
+
+\documentclass[
+    12pt,                % tamanho da fonte
+    openright,           % capítulos começam em página ímpar
+    oneside,             % para impressão em apenas um lado do papel
+    a4paper,             % tamanho do papel
+    english,             % idioma adicional
+    brazil               % idioma principal
+]{abntex2}
+
+% ---------------------------------------------------------------
+% PACOTES
+% ---------------------------------------------------------------
+\usepackage{lmodern}                % Fonte Latin Modern
+\usepackage[T1]{fontenc}            % Seleção de códigos de fonte
+\usepackage[utf8]{inputenc}         % Codificação do documento
+\usepackage{lastpage}               % Usado pela Ficha catalográfica
+\usepackage{indentfirst}            % Indenta o primeiro parágrafo
+\usepackage{color}                  % Controle de cores
+\usepackage{graphicx}               % Inclusão de gráficos
+\usepackage{microtype}              % Melhorias de justificação
+\usepackage{float}                  % Para posicionamento de figuras
+\usepackage{booktabs}               % Tabelas profissionais
+\usepackage{multirow}               % Células mescladas em tabelas
+\usepackage{longtable}              % Tabelas longas
+\usepackage{amsmath,amssymb}        % Símbolos matemáticos
+\usepackage{pgfgantt}               % Diagramas de Gantt
+\usepackage[brazilian,hyperpageref]{backref}  % Páginas com citações
+\usepackage[alf]{abntex2cite}       % Citações ABNT
+
+% ---------------------------------------------------------------
+% CONFIGURAÇÕES DO PDF
+% ---------------------------------------------------------------
+\makeatletter
+\hypersetup{
+    pdftitle={\@title},
+    pdfauthor={\@author},
+    pdfsubject={TCC1 - SENAC Santo Amaro},
+    pdfcreator={LaTeX with abnTeX2},
+    pdfkeywords={tcc}{senac}{santo amaro}{trabalho de conclusão},
+    colorlinks=true,        % false: links em caixas; true: links coloridos
+    linkcolor=blue,         % cor dos links internos
+    citecolor=blue,         % cor dos links para bibliografia
+    filecolor=magenta,      % cor dos links para arquivos
+    urlcolor=blue,
+    bookmarksdepth=4
+}
+\makeatother
+
+% ---------------------------------------------------------------
+% CONFIGURAÇÕES DE APARÊNCIA DO PDF FINAL
+% ---------------------------------------------------------------
+\definecolor{blue}{RGB}{41,5,195}
+
+% ---------------------------------------------------------------
+% INFORMAÇÕES DO DOCUMENTO
+% ---------------------------------------------------------------
+\titulo{Previsão Direcional do Bitcoin em Janelas de Cinco Minutos Utilizando Cadeias de Markov}
+\autor{Kaue Oliveira dos Anjos \and Felipe Ramos Victor}
+\local{São Paulo}
+\data{2026}
+\orientador{Prof. Thyago Conchado Quintas}
+\coorientador{Prof. Alessandro Ranulfo Lima Nery}
+
+\instituicao{%
+  SENAC -- Serviço Nacional de Aprendizagem Comercial
+  \par
+  Unidade Santo Amaro
+  \par
+  Bacharelado em Ciência da Computação
+}
+
+\tipotrabalho{Trabalho de Conclusão de Curso I}
+
+\preambulo{Proposta de Trabalho de Conclusão de Curso apresentado ao SENAC Santo Amaro como requisito parcial para aprovação na disciplina de TCC1 do curso de [Nome do Curso].}
+
+% ---------------------------------------------------------------
+% COMPILA O ÍNDICE
+% ---------------------------------------------------------------
+\makeindex
+
+% ---------------------------------------------------------------
+% INÍCIO DO DOCUMENTO
+% ---------------------------------------------------------------
+\begin{document}
+
+% Seleciona o idioma do documento
+\selectlanguage{brazil}
+
+% Retira espaço extra obsoleto entre as frases
+\frenchspacing
+
+% ---------------------------------------------------------------
+% ELEMENTOS PRÉ-TEXTUAIS
+% ---------------------------------------------------------------
+\pretextual
+
+% ---------------------------------------------------------------
+% CAPA
+% ---------------------------------------------------------------
+\imprimircapa
+
+% ---------------------------------------------------------------
+% FOLHA DE ROSTO
+% ---------------------------------------------------------------
+\imprimirfolhaderosto
+
+% ---------------------------------------------------------------
+% RESUMO
+% ---------------------------------------------------------------
+\begin{resumo}
+Este documento apresenta a proposta inicial do Trabalho de Conclusão de Curso (TCC1) desenvolvido no SENAC Santo Amaro. O objetivo deste trabalho é [descrever brevemente o objetivo principal do TCC]. A justificativa para este estudo baseia-se em [descrever brevemente a justificativa]. A revisão bibliográfica abrange [mencionar os principais tópicos]. Como solução proposta, pretende-se [descrever brevemente a solução]. Este trabalho está organizado em três capítulos que apresentam a introdução ao tema, a revisão bibliográfica que fundamenta a pesquisa, o desenvolvimento com a solução proposta e o cronograma de trabalho, seguidos das referências bibliográficas.
+
+\vspace{\onelineskip}
+
+\noindent
+\textbf{Palavras-chave}: Markov. Bitcoin. Previsão Direcional. Derivativos. Criptomoeda.
+\end{resumo}
+
+% ---------------------------------------------------------------
+% LISTA DE ILUSTRAÇÕES
+% ---------------------------------------------------------------
+% \pdfbookmark[0]{\listfigurename}{lof}
+% \listoffigures*
+% \cleardoublepage
+
+% ---------------------------------------------------------------
+% LISTA DE TABELAS
+% ---------------------------------------------------------------
+% \pdfbookmark[0]{\listtablename}{lot}
+% \listoftables*
+% \cleardoublepage
+
+% ---------------------------------------------------------------
+% SUMÁRIO
+% ---------------------------------------------------------------
+\pdfbookmark[0]{\contentsname}{toc}
+\tableofcontents*
+\cleardoublepage
+
+% ---------------------------------------------------------------
+% ELEMENTOS TEXTUAIS
+% ---------------------------------------------------------------
+\textual
+
+% ===============================================================
+% CAPÍTULO 1 - INTRODUÇÃO
+% ===============================================================
+\chapter{Introdução}
+\label{cap:introducao}
+
+Este capítulo introduz o tema central da pesquisa, abordando a maturidade do Bitcoin e sua relação com a dinâmica macroeconômica atual. A partir dessa 
+contextualização, são detalhados o problema de pesquisa, a justificativa do estudo e as hipóteses que fundamentam o desenvolvimento deste trabalho.
+
+Conforme observado por \citeonline{CHUEN}, a próxima geração de sistemas monetários está intrinsecamente ligada ao avanço tecnológico. Nas últimas décadas, 
+o cenário financeiro testemunhou o surgimento de diversas modalidades inovadoras de transações digitais. Esses sistemas de pagamentos alternativos apresentam 
+um crescimento contínuo, consolidando plataformas como \textit{PayPal}, \textit{Apple Pay} e \textit{Google Wallet} como pilares da economia digital contemporânea.
+
+Segundo \citeonline[p. 4-5]{CHUEN}, existem diversas forças socioeconômicas que impulsionam a demanda por moedas alternativas:
+\begin{citacao}
+    \begin{itemize}
+        \item (a) Localismo: ao promover o comércio comunitário [...]; 
+	    \item (b) Tecnologia: tornou-se muito mais fácil de usar com softwares aprimorados [...]; 
+	    \item (c) Economia Política: há desilusão sobre a alta remuneração de CEOs e banqueiros [...]; 
+	    \item (d) Ambientalismo: existem preocupações ecológicas [...]; 
+        \item (e) Ineficiências: os serviços financeiros estão superfaturados [...];
+	    \item (f) Liberdade Financeira: algumas moedas digitais [...] têm a vantagem de transferir valor através da Internet onde o controle é fraco; 
+	    \item (g) Especulação: compradores de algumas moedas digitais [...] estão antecipando uma valorização de preço. \cite[p. 4-5]{CHUEN}  
+    \end{itemize}
+\end{citacao}
+
+Dentre as diversas modalidades concebidas para mitigar as ineficiências do sistema tradicional e 
+atender aos anseios por liberdade financeira e oportunidades especulativas, as criptomoedas 
+consolidaram-se como a alternativa digital de maior adoção na sociedade. Conforme argumenta 
+\citeonline{MAKAROV2022}, esses ativos transcenderam seu nicho tecnológico inicial para se tornarem 
+um fenômeno financeiro global, materializando um novo paradigma de descentralização que atrai tanto investidores de varejo 
+quanto institucionais.
+
+As criptomoedas representam uma evolução do conceito de dinheiro eletrônico, fundamentando-se na arquitetura \textit{peer-to-peer} (ponto a ponto). 
+Essa estrutura permite que transações financeiras sejam realizadas diretamente entre as partes, prescindindo da intermediação de instituições bancárias 
+tradicionais \cite{CHUEN}. O Bitcoin, como pioneiro desta classe de ativos, exemplifica uma trajetória de valorização sem precedentes: de um ativo inicialmente 
+insignificante, o mercado de criptoativos atingiu a marca de USD 3,8 trilhões em janeiro de 2025, com a cotação do Bitcoin superando USD 111.000, apesar de sua 
+característica volatilidade \cite{CHEN}.
+
+Atualmente, as aplicações das criptomoedas transcendem o simples armazenamento de valor, abrangendo áreas como remessas globais, bolsas descentralizadas, 
+jogos digitais e contratos digitais \cite{CHUEN}. Contudo, a identificação dos vetores que impulsionam essas mudanças de preço permanece um desafio. 
+A dinâmica desses ativos é influenciada por um ecossistema multifacetado que envolve desde atualizações tecnológicas e marcos regulatórios até políticas 
+monetárias e a própria psicologia comportamental dos investidores \cite{CHEN}. 
+
+Sob a ótica macroeconômica, \citeonline{BENJAMIN} investigou as relações de causalidade do Bitcoin e identificou que variações no preço do ativo precedem 
+mudanças nas expectativas de inflação futura (\textit{forward inflation rates}). É importante notar que a recíproca não foi verificada, sugerindo que o mercado 
+de criptoativos atua como um indicador antecipado, mas não é necessariamente afetado pelas estimativas inflacionárias vigentes. O estudo conclui, ainda, que 
+existem evidências robustas de que crescimentos inesperados no preço do Bitcoin estão associados a aumentos significativos e persistentes nas taxas de inflação 
+esperadas.
+
+Estudos seminais na literatura financeira, como o de \citeonline{URQUHART}, apresentaram evidências de que os retornos das séries temporais do Bitcoin 
+possuíam um comportamento próximo ao aleatório, sugerindo uma ineficiência de mercado em seus estágios iniciais. Contudo, 
+pesquisas mais recentes indicam uma mudança nessa dinâmica. \citeonline{NASCIMENTO} demonstra que as séries temporais de criptoativos possuem, de fato, 
+memória de longo alcance. Além de comprovar a existência dessa dependência temporal, o referido estudo identifica as ordens de Cadeias de Markov que apresentam 
+o melhor desempenho preditivo, utilizando métricas como \textit{Root Mean Square Error} (RMSE), \textit{Mean Absolute Error} (MAE) e 
+\textit{Mean Absolute Percentage Error} (MAPE), as quais garantem a validade dos resultados independentemente da escala dos conjuntos de dados. Estudos como o de \citeonline{Petukhina2021}
+apresentam que, por mais que modelos preditivos não dominem por completo o mercado de transações, estes possuem certa expressividade nas transações realizadas.
+
+No que tange à periodicidade dos dados, \citeonline{NASCIMENTO} fundamenta sua análise em preços de fechamento diários, calculados por meio do retorno 
+logarítmico $\log(Z_t) - \log(Z_{t-1})$. De forma semelhante, \citeonline{ARAUJO} utiliza a mesma metodologia de retornos, porém aplicada a intervalos de 
+fechamento de uma hora. Em ambos os trabalhos, a discretização das variações é realizada por meio de um alfabeto que classifica diferentes comportamentos. 
+\citeonline{ARAUJO} utiliza um alfabeto de três caracteres, estabelecendo as seguintes classes: oscilações positivas, pequenas oscilações não significativas e 
+oscilações negativas. Por sua vez, \citeonline{NASCIMENTO} emprega alfabetos classificatórios de tamanhos distintos. Ambos os autores concluem que a utilização de 
+alfabetos com muitos caracteres gera inviabilidade estatística e impõe limites computacionais ao treinamento de modelos de predição baseados em Cadeias de Markov.
+
+A presente pesquisa justifica-se pela proposta de transpor essa análise para uma granularidade de alta frequência: intervalos de cinco minutos. Esta escala 
+é estratégica por dois motivos centrais: primeiro, permite investigar se a previsibilidade estatística e a memória do ativo se sustentam na microestrutura do 
+mercado, segundo, fornece o volume de dados necessário para a implementação de modelos estocásticos mais complexos, como Cadeias de Markov de ordens superiores
+e Modelos Ocultos de Markov, no inglês, \textit{Hidden Markov Model} (HMM). A utilização de HMMs, em particular, traz o benefício de traduzir variações comportamentais
+para a compreensão de cenários de mercado não observáveis diretamente \cite{malekinezhad2026}.
+
+\section{Hipótese}
+
+A hipótese principal deste trabalho é que a sequência de movimentos do Bitcoin,
+em intervalos de cinco minutos, apresenta dependência temporal suficiente para que uma
+Cadeia de Markov estime probabilidades de transição capazes de prever a direção
+do próximo movimento com desempenho superior a modelos de referência empíricos, 
+especificamente os modelos aleatório e de persistência.
+
+Além disso, postulamos que um Modelo HMM apresentará resultados preditivos superiores
+aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados não observáveis (ocultos) \cite{Silva2021}.
+
+Enquanto a literatura aponta que o Bitcoin e outras criptomoedas exibem dependência
+temporal acentuada em janelas diárias \cite{NASCIMENTO}, este estudo busca
+verificar se tal comportamento persiste em escalas intradia. Adicionalmente, 
+pretende-se identificar a partir de qual ordem da Cadeia de Markov essa dependência 
+se torna estatisticamente relevante para a previsão.
+
+% ---------------------------------------------------------------
+\section{Objetivo}
+\label{sec:objetivo}
+
+\subsection{Objetivo principal}
+
+Avaliar a eficácia de Cadeias de Markov de ordem superior na predição do comportamento direcional do Bitcoin 
+em janelas de cinco minutos, comparando seu desempenho preditivo com modelos 
+de referência (aleatório e de persistência) e com o Modelo HMM.
+
+\subsection{Objetivos secundários}
+
+\begin{enumerate}
+    \item Realizar a coleta e o pré-processamento de dados históricos de cotação do Bitcoin em janelas de cinco minutos;
+    \item Calcular os retornos logarítmicos da série temporal para extrair as informações de variação e volatilidade;
+    \item Estabelecer e aplicar um critério de discretização para representar de maneira classificatória os movimentos direcionais do ativo;
+    \item Implementar e treinar modelos de Cadeias de Markov de diferentes ordens, visando identificar a partir de qual ordem a dependência temporal se torna estatisticamente relevante;;
+    \item Desenvolver e treinar um Modelo HMM para inferir a influência de estados ocultos no comportamento do preço.
+    \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório e de persistência).
+\end{enumerate}
+
+\vspace{0.3cm}
+\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
+\textbf{Orientação sobre citações (ABNT NBR 10520:2023)}
+
+\vspace{0.2cm}
+O aluno deve \textbf{priorizar citações indiretas} (paráfrases), nas quais a ideia do autor é reescrita com as próprias palavras. Citações diretas (transcrições literais) \textbf{não são recomendadas}, exceto quando o texto original for insubstituível --- por exemplo, definições consagradas, leis, normas técnicas ou trechos cuja reformulação alteraria o sentido.
+
+\vspace{0.2cm}
+\textbf{Citação indireta} (recomendada) --- o autor interpreta e reescreve a ideia:
+
+\vspace{0.1cm}
+\textit{Exemplo 2 --- autor como parte do texto:}\\
+Para \citeonline{Pressman2016}, a escolha de uma metodologia adequada impacta diretamente na qualidade dos resultados obtidos em projetos de software.
+
+\vspace{0.2cm}
+\textbf{Citação direta curta} (até 3 linhas, apenas quando indispensável) --- entre aspas, com indicação de página:
+
+\vspace{0.1cm}
+Segundo \citeonline[p.~42]{Wazlawick2020}, ``a formulação do problema deve ser expressa de forma clara, objetiva e delimitada, evitando ambiguidades que possam comprometer o escopo da pesquisa''.
+
+\vspace{0.2cm}
+\textbf{Citação direta longa} (mais de 3 linhas, apenas quando indispensável) --- recuo de 4\,cm, fonte menor, sem aspas:
+
+\textbf{Resumo}: use citações indiretas como regra. Reserve a citação direta para casos excepcionais em que a transcrição literal seja realmente necessária.
+}}
+
+% ---------------------------------------------------------------
+\section{Justificativa}
+\label{sec:justificativa}
+
+Explicite por que resolver esse problema é importante. A justificativa deve abordar:
+
+\begin{itemize}
+    \item \textbf{Relevância acadêmica}: como este trabalho contribui para o avanço do conhecimento na área;
+    \item \textbf{Relevância prática/profissional}: quais benefícios práticos a solução trará para usuários, organizações ou a sociedade;
+    \item \textbf{Lacuna identificada}: o que ainda não foi resolvido ou explorado suficientemente pelos trabalhos existentes.
+\end{itemize}
+
+\section{Hipótese}
+
+A hipótese principal deste trabalho é que a sequência de movimentos do Bitcoin,
+em intervalos de 5 minutos, apresenta dependência temporal suficiente para que uma
+Cadeia de Markov estime probabilidades de transição capazes de prever a direção
+do próximo movimento com desempenho superior a modelos de referência empíricos, 
+especificamente os modelos aleatório e de persistência.
+
+Além disso, postulamos que a um Modelo Oculto de Markov (HMM) apresentará resultados preditivos superiores
+aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados latentes (não observáveis) (Referencia).
+
+Enquanto a literatura aponta que o Bitcoin e outras criptomoedas exibem dependência
+temporal acentuada em janelas diárias \cite{Nascimento2023}, este estudo busca
+verificar se tal comportamento persiste em escalas intradia. Adicionalmente, 
+pretende-se identificar a partir de qual ordem da Cadeia de Markov essa dependência 
+se torna estatisticamente relevante para a previsão.
+
+% ---------------------------------------------------------------
+\section{Objetivo}
+\label{sec:objetivo}
+
+\subsection{Objetivo principal}
+
+Avaliar a eficácia de Cadeias de Markov de ordem superior na predição do comportamento direcional do Bitcoin 
+em janelas de cinco minutos, comparando seu desempenho preditivo com modelos 
+de referência (aleatório e de persistência) e com Modelos Ocultos de Markov (HMM).
+
+\subsection{Objetivos secundários}
+
+Os objetivos secundários são desdobramentos do objetivo principal. 
+Eles descrevem as etapas ou ações necessárias para atingir o objetivo principal. Devem ser mensuráveis e verificáveis.
+
+\begin{enumerate}
+    \item Realizar a coleta de dados do histórico do Bitcoin em janelas de cinco minutos;
+    \item Extrair as informações da volatibilidade do bitcoin através da diferença logaritma;
+    \item Construir o alfabeto binário para a discretização dos dados coletados;
+    \item Realizar o treinamento do modelo utilizando Cadeias de Markov de diferentes ordems;
+    \item Realizar a predição do comportamento do bitcoin com o modelo treinado.
+    \item Comparar os resultados obtidos com o modelo de Cadeia de Markov com os demais modelos.
+\end{enumerate}
+
+\textbf{Atenção}: cada objetivo secundário deve contribuir diretamente para o alcance do objetivo principal. Evite listar objetivos que não tenham relação clara com o problema.
+
+% ===============================================================
+% CAPÍTULO 2 - REVISÃO BIBLIOGRÁFICA
+% ===============================================================
+\chapter{Revisão Bibliográfica}
+\label{cap:revisao}
+
+
+% ---------------------------------------------------------------
+\section{Referencial teórico}
+\label{sec:referencial}
+
+\subsection{Mercado financeiro e ativos digitais}
+
+\subsection{Séries temporais financeiras}
+
+\subsection{Processos estocásticos e Cadeias de Markov}
+
+\subsection{Modelos Ocultos de Markov (HMM)}
+
+Segundo \citeonline{Ghahramani}, o modelo oculto de Markov (HMM) é uma ferramenta utilizada para representar
+distribuições de probabilidades sobre uma sequência de observações dentro de uma série temporal. 
+O objeto observado pode ser um símbolo de um alfabeto discreto, um valor real, um número inteiro ou qualquer 
+outro objeto sobre o qual se possa definir uma distribuição de probabilidade.
+
+Um HMM consiste em dois processos estocásticos: o primeiro é a Cadeia de Markov, caracterizada por estados e 
+probabilidades de transição, onde esses estados não são visíveis externamente (ou seja, são ocultos) e o segundo é um 
+processo estocástico que produz emissões observáveis atreladas a cada um dos estados \cite{Dymarski}.
+
+Os HMMs são comumente utilizados para a análise e observação de séries temporais em diferentes contextos. São aplicados na área de biologia
+molecular, reconhecimento de fala, visão computacional, dentre outras áreas \cite{Dymarski}. Neste trabalho, utilizaremos um modelo HMM aplicado ao setor financeiro,
+mais especificamente voltado aos ativos digitais (Bitcoin).
+
+Para compreender a aplicação prática do HMM, é necessário detalhar a relação entre os dados visíveis (emissões observáveis)
+e os estados ocultos que o sistema infere de maneira indireta.
+\subsubsection{Estados Ocultos e Observáveis}
+
+Em um Modelo Oculto de Markov (HMM), o modelo é categorizada em dois conjuntos fundamentais,
+os estados ocultos e as observações (ou estados observáveis). Os estados observáveis correspondem aos dados empíricos extraídos de maneira 
+direta da série temporal, refletindo as medições quantificáveis da realidade. Em contrapartida, os estados ocultos representam a dinâmica 
+interna e estocástica do sistema. Embora sejam invisíveis ao observador externo, esses estados ocultos governam o comportamento do modelo e 
+influenciam diretamente a distribuição de probabilidade responsável por gerar os retornos da série temporal \cite{Dymarski}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{HMM_Urna.png} 
+    \caption{Modelo ilustrativo para a generalização dos estados.}
+    \fonte{\cite{Rabiner1989}}
+    \label{fig:hmm_exemplo}
+\end{figure}
+
+Podemos entender melhor a dinâmica entre os diferentes estados através do exemplo ilustrado na Figura \ref{fig:hmm_exemplo}.
+Suponhamos que temos uma sequência observada de bolas coloridas que são sorteadas em diferentes momentos. 
+Nossos estados observáveis são as cores das bolas que conseguimos ver sair, no exemplo ilustrado, 
+verde (\textit{GREEN}), azul (\textit{BLUE}), vermelho (\textit{RED}) e amarelo (\textit{YELLOW}), formando a sequência 
+de observações $O$.
+
+Nós sabemos que a cor da bola sorteada é influenciada de maneira indireta pela urna da qual ela foi 
+retirada (Urna 1, Urna 2, \dots, Urna $N$). Como a urna escolhida a cada passo não é registrada diretamente na 
+nossa sequência de observações (nós enxergamos apenas as cores das bolas sorteadas), essas urnas representam os 
+estados ocultos do nosso sistema, sendo as responsáveis por emitir as probabilidades de observarmos cada
+cor (representadas pelas funções de emissão $P(COR) = b_n(m)$).
+
+Compreendido a dinamica intuitiva dos estados, a proxima etapa se consiste em formalizar os componentes principais que
+definem um HMM.
+
+\subsubsection{Componentes do modelo HMM}
+
+O Modelo Oculto de Markov (HMM) possui características herdadas de outros processos estocásticos, como a Cadeia de Markov.
+Formalmente, conforme definido por \citeonline{Kuinchtner2018}, o HMM é caracterizado pelos seguintes componentes:
+
+\begin{itemize}
+    \item $N$, que representa o número de estados ocultos no modelo;
+    
+    \item $M = \{m_1, m_2, \dots, m_n\}$, que representa o conjunto de observações possíveis (símbolos observáveis), 
+    onde estes dependem dos estados. Cada observação possui uma probabilidade distinta associada a cada estado;
+
+    \item Uma matriz de transição de 
+    estados $A = \{a_{ij}\}$, onde $a_{ij} = P(q_{t+1} = S_j \mid q_t = S_i) \ \forall \ i,j = 1, 2, \dots, N$, 
+    exemplificada na Equação \ref{a_matriz}:
+
+    \begin{equation}
+        A = \begin{pmatrix}
+            a_{i \to i} & a_{i \to j} \\
+            a_{j \to i} & a_{j \to j}
+        \end{pmatrix}
+        \label{a_matriz}
+    \end{equation}
+
+    \item Uma matriz de probabilidade de emissão $B$, que representa a distribuição probabilística da emissão de um estado, 
+    exemplificada na Equação \ref{b_matriz}, sendo esta a matriz que interliga os estados ocultos aos estados observáveis:
+
+    \begin{equation}
+        B = \begin{pmatrix}
+            b_i(m_1) & b_i(m_2) & b_i(m_3) \\
+            b_j(m_1) & b_j(m_2) & b_j(m_3)
+        \end{pmatrix}
+        \label{b_matriz}
+    \end{equation}
+
+    \item Um vetor $\pi$, que representa a distribuição de probabilidade inicial para cada um dos estados do sistema, 
+    exemplificado na Equação \ref{pi_matriz}:
+
+    \begin{equation}
+        \pi = \begin{pmatrix}
+            \pi_i \\
+            \pi_j
+        \end{pmatrix}
+        \label{pi_matriz}
+    \end{equation}
+
+    \item $\lambda$, que representa o próprio modelo de forma compactada, comumente denotado por $\lambda = (A, B, \pi)$.
+\end{itemize}
+
+A simples definição desses componentes não é suficiente para a análise preditiva, é preciso que o modelo seja capaz de interagir 
+com os dados reais. Isso nos leva aos três desafios operacionais que permitem ao HMM realizar inferências e aprendizado.
+
+\subsubsection{Avaliação, Decodificação e Aprendizado}
+
+Segundo \citeonline{Rabiner1989}, para que os Modelos Ocultos de Markov (HMM) sejam úteis em aplicações reais, é necessário 
+solucionar três problemas fundamentais, que se apresentam da seguinte forma:
+
+\begin{itemize}
+    \item \textbf{Problema 1 (Avaliação):} Dada uma sequência de observações $O={O_1 O_2 \dots O_t}$ e um 
+    modelo $\lambda = (A, B, \pi)$, como calculamos eficientemente $P(O|\lambda)$, isto é, a probabilidade
+    de ocorrência da sequência de observações dado o modelo? \cite{Rabiner1989}
+
+    O primeiro problema apresenta-se como um problema de avaliação, aonde dada uma sequência de observações, como 
+    calcular a probabilidade de ela ter sido produzida pelo modelo? Esse problema também pode ser analisado pela 
+    perspectiva de seleção de modelos, em que se avaliam diferentes modelos com o objetivo de 
+    identificar qual obtém a maior probabilidade de ter gerado as observações fornecidas.
+
+
+    \item \textbf{Problema 2 (Decodificação):} Dada a sequência de observações $O={O_1 O_2 \dots O_t}$, e o modelo $\lambda = (A, B, \pi)$, 
+    como escolhemos uma sequência de estados correspondente $Q={q_1 q_2 \dots q_t}$ que seja ótima? Ou seja, que maximize a probabilidade
+    da ocorrência da sequência observada. \cite{Rabiner1989}
+
+    O segundo problema representa aquilo que buscamos de fato ao utilizar um modelo treinado HMM. Fundamentalmente, 
+    o objetivo em um HMM é descobrir qual é a sequência de estados ocultos que melhor explica (maximiza a probabilidade de) termos 
+    obtido a sequência observada $O$.
+
+    \item \textbf{Problema 3 (Aprendizado):} Como ajustamos os parâmetros do modelo $\lambda = (A, B, \pi)$ para maximizar $P(O|\lambda)$? \cite{Rabiner1989}
+    
+    O Problema 3 refere-se ao treinamento do HMM, no qual buscamos otimizar os parâmetros do modelo $\lambda = (A, B, \pi)$ 
+    para descrever da melhor forma possível como uma sequência de observações é gerada. Esse problema é fundamental pois nos permite 
+    adaptar o modelo aos dados reais e, assim, otimizar suas predições.
+
+\end{itemize}
+
+As soluções para os problemas descritos são resolvidas através de algoritmos fundamentados em programação dinâmica,
+como os algoritmos \textit{Forward}, \textit{Viterbi} e \textit{Baum-Welch}. O uso destes algoritmos torna o HMM 
+uma solução computacionalmente viável, a subseção a seguir é dedicada às especificidades de cada um desses algoritmos e à sua 
+utilidade na estrutura do modelo.
+
+\subsubsection{Algoritmos clássicos}
+
+\paragraph{Algoritmo \textit{Forward}}
+
+O algoritmo \textit{Forward} é utilizado para a resolução do primeiro problema descrito na seção anterior (Avaliação). Ele utiliza programação dinâmica, empregando uma tabela para armazenar 
+valores intermediários conforme constrói a probabilidade da sequência de observações. 
+O algoritmo calcula a probabilidade de obtermos aquela observação somando, de maneira eficiente, as probabilidades de todos os caminhos de estados 
+ocultos possíveis que poderiam gerar aquela sequência de estados observados \cite{jm3}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Forward.png} 
+    \caption{Representacao do processo do algoritmo \textit{Forward} para uma sequência de tres observacoes}
+    \fonte{\cite{jm3}}
+    \label{fig:diagrama_forward}
+\end{figure}
+
+\paragraph{Algoritmo de Viterbi}
+
+\paragraph{Algoritmo de Baum-Welch}
+
+\subsubsection{Aplicações de HMM em mercados financeiros e detecção de regimes}
+
+\subsection{Discretização e representação simbólica de séries temporais}
+
+\subsection{Avaliação de modelos preditivos em séries temporais}
+
+
+% ---------------------------------------------------------------
+\section{Metodologia da pesquisa bibliográfica}
+\label{sec:metodologia_pesquisa}
+
+Descreva como a pesquisa bibliográfica foi conduzida, incluindo:
+
+\begin{itemize}
+    \item \textbf{Bases de dados consultadas}: Google Scholar, IEEE Xplore, ACM Digital Library, SciELO, Periódicos CAPES, entre outras;
+    \item \textbf{Palavras-chave utilizadas}: liste os termos de busca em português e inglês;
+    \item \textbf{Critérios de inclusão e exclusão}: quais critérios foram usados para selecionar ou descartar trabalhos (período, idioma, relevância, tipo de publicação);
+    \item \textbf{Período de abrangência}: intervalo de anos das publicações consultadas.
+\end{itemize}
+
+Exemplo de descrição:
+
+\textit{A pesquisa bibliográfica foi realizada nas bases Google Scholar, IEEE Xplore e ACM Digital Library, utilizando as palavras-chave ``machine learning'', ``classificação de texto'' e ``processamento de linguagem natural''. Foram selecionados artigos publicados entre 2018 e 2025, em português e inglês, que abordassem diretamente técnicas de classificação automática de documentos.}
+
+% ---------------------------------------------------------------
+\section{Fundamentos}
+\label{sec:fundamentos}
+
+Aprofunde os conceitos técnicos que serão utilizados na solução proposta. Diferentemente do referencial teórico (que apresenta conceitos gerais), os fundamentos devem detalhar as tecnologias, algoritmos, frameworks ou metodologias específicas que serão empregados no desenvolvimento.
+
+Por exemplo:
+\begin{itemize}
+    \item Se o trabalho utiliza aprendizado de máquina, explique os algoritmos escolhidos (árvores de decisão, redes neurais, SVM, etc.);
+    \item Se o trabalho envolve desenvolvimento de software, descreva as tecnologias (linguagens, frameworks, bancos de dados);
+    \item Se envolve análise de dados, explique as métricas e técnicas estatísticas que serão aplicadas.
+\end{itemize}
+
+Utilize figuras, diagramas e tabelas para ilustrar conceitos quando apropriado.
+
+% ---------------------------------------------------------------
+\section{Trabalhos relacionados}
+\label{sec:trabalhos_relacionados}
+
+Apresente até \textbf{3 trabalhos} que \textbf{compartilhem o mesmo foco de resolução de problema} que o seu. O critério principal de seleção é: os trabalhos escolhidos devem ter tentado resolver o \textbf{mesmo problema} (ou um problema muito próximo) ao que você está propondo resolver. Não basta que o trabalho aborde o mesmo tema ou utilize a mesma tecnologia --- ele deve ter enfrentado o mesmo desafio prático ou teórico.
+
+\textbf{Por que esse critério é importante?} Ao selecionar trabalhos que atacam o mesmo problema, você demonstra que:
+\begin{itemize}
+    \item O problema é relevante e já foi reconhecido por outros pesquisadores;
+    \item Existem soluções anteriores, mas com limitações que o seu trabalho pretende superar;
+    \item Seu trabalho não é uma repetição, mas um avanço em relação ao que já foi feito.
+\end{itemize}
+
+Para cada trabalho relacionado, descreva:
+\begin{enumerate}
+    \item \textbf{Qual problema} o trabalho tentou resolver (e por que é o mesmo problema que o seu);
+    \item A metodologia ou abordagem utilizada para resolvê-lo;
+    \item Os principais resultados obtidos;
+    \item As limitações identificadas na solução proposta;
+    \item Como o \textbf{seu trabalho se diferencia} ou avança em relação a ele.
+\end{enumerate}
+
+\subsection{Trabalho 1: [Título do trabalho]}
+
+\citeonline{Silva2022} abordou o problema de [descrever o problema --- deve ser o mesmo ou muito similar ao seu]. Para resolvê-lo, os autores propuseram [descrever a solução]. A metodologia utilizada foi [descrever]. Os resultados mostraram que [descrever]. No entanto, a solução apresenta limitações como [descrever as lacunas que permanecem]. O presente trabalho diferencia-se por [explicar como sua proposta avança na resolução do mesmo problema].
+
+\subsection{Trabalho 2: [Título do trabalho]}
+
+[Descrever o segundo trabalho seguindo a mesma estrutura acima, sempre evidenciando que o problema abordado é o mesmo ou muito próximo ao seu.]
+
+\subsection{Trabalho 3: [Título do trabalho]}
+
+[Descrever o terceiro trabalho seguindo a mesma estrutura acima, sempre evidenciando que o problema abordado é o mesmo ou muito próximo ao seu.]
+
+\vspace{0.5cm}
+
+Uma tabela comparativa ajuda a sintetizar as diferenças entre os trabalhos:
+
+\begin{table}[htb]
+    \centering
+    \caption{Comparação entre trabalhos relacionados}
+    \label{tab:trabalhos_relacionados}
+    \begin{tabular}{l|c|c|c|c}
+        \toprule
+        \textbf{Critério} & \textbf{Trabalho 1} & \textbf{Trabalho 2} & \textbf{Trabalho 3} & \textbf{Este trabalho} \\
+        \midrule
+        Objetivo           & [resumo]   & [resumo]   & [resumo]   & [resumo] \\
+        \midrule
+        Tecnologia         & [tecn.]    & [tecn.]    & [tecn.]    & [tecn.] \\
+        \midrule
+        Validação          & [método]   & [método]   & [método]   & [método] \\
+        \midrule
+        Limitação          & [limit.]   & [limit.]   & [limit.]   & --- \\
+        \bottomrule
+    \end{tabular}
+    \legend{Fonte: Elaborado pelo autor (2025)}
+\end{table}
+
+% ===============================================================
+% CAPÍTULO 3 - DESENVOLVIMENTO
+% ===============================================================
+\chapter{Desenvolvimento}
+\label{cap:desenvolvimento}
+
+Neste capítulo, apresenta-se a solução proposta para o problema identificado, bem como o cronograma de trabalho previsto para o desenvolvimento completo do projeto no TCC2.
+
+% ---------------------------------------------------------------
+\section{Solução proposta}
+\label{sec:solucao}
+
+Descreva detalhadamente a solução que será desenvolvida para resolver o problema apresentado na introdução. A descrição deve incluir:
+
+\begin{itemize}
+    \item \textbf{Visão geral da solução}: o que será desenvolvido (sistema, aplicativo, modelo, ferramenta, etc.);
+    \item \textbf{Arquitetura}: como os componentes da solução se organizam e interagem;
+    \item \textbf{Tecnologias e ferramentas}: quais linguagens, frameworks, bibliotecas, bancos de dados e ambientes serão utilizados, e por que foram escolhidos;
+    \item \textbf{Funcionalidades principais}: o que a solução fará para atender aos objetivos;
+    \item \textbf{Metodologia de desenvolvimento}: qual abordagem será utilizada (ágil, cascata, prototipação, etc.);
+    \item \textbf{Critérios de validação}: como será medido o sucesso da solução (métricas, testes, avaliação com usuários, etc.).
+\end{itemize}
+
+Utilize diagramas, fluxogramas ou mockups para ilustrar a solução. Exemplo de descrição de arquitetura:
+
+\textit{A solução proposta consiste em uma aplicação web composta por três camadas: front-end desenvolvido em React.js, back-end em Node.js com Express, e banco de dados PostgreSQL. A comunicação entre front-end e back-end será feita por meio de uma API REST.}
+
+% ---------------------------------------------------------------
+\section{Cronograma de trabalho}
+\label{sec:cronograma}
+
+O cronograma a seguir apresenta, no formato de diagrama de Gantt, as atividades previstas para o desenvolvimento do TCC2, distribuídas ao longo das semanas do semestre.
+
+\begin{figure}[htb]
+    \centering
+    \caption{Cronograma de atividades -- Diagrama de Gantt}
+    \label{fig:gantt}
+    \begin{ganttchart}[
+        hgrid,
+        vgrid,
+        x unit=0.72cm,
+        y unit title=0.6cm,
+        y unit chart=0.7cm,
+        title height=1,
+        bar height=0.5,
+        bar label font=\scriptsize,
+        title label font=\small,
+        milestone label font=\scriptsize\itshape,
+        group label font=\scriptsize\bfseries,
+        bar/.append style={fill=blue!40},
+        group/.append style={draw=black, fill=blue!70},
+        milestone/.append style={fill=red!70},
+    ]{1}{16}
+        % Título: semanas de 1 a 16
+        \gantttitle{Semanas}{16} \\
+        \gantttitlelist{1,...,16}{1} \\
+
+        % Grupo 1: Revisão e Planejamento
+        \ganttgroup{Fase 1: Planejamento}{1}{4} \\
+        \ganttbar{Revisão bibliográfica}{1}{3} \\
+        \ganttbar{Definição de requisitos}{2}{4} \\
+        \ganttbar{Projeto da arquitetura}{3}{4} \\
+        \ganttmilestone{Entrega do projeto}{4} \\
+
+        % Grupo 2: Desenvolvimento
+        \ganttgroup{Fase 2: Desenvolvimento}{5}{11} \\
+        \ganttbar{Implementação do módulo 1}{5}{7} \\
+        \ganttbar{Implementação do módulo 2}{7}{9} \\
+        \ganttbar{Integração dos módulos}{9}{11} \\
+        \ganttmilestone{Protótipo funcional}{11} \\
+
+        % Grupo 3: Testes e Finalização
+        \ganttgroup{Fase 3: Validação}{12}{16} \\
+        \ganttbar{Testes e validação}{12}{14} \\
+        \ganttbar{Ajustes e correções}{14}{15} \\
+        \ganttbar{Redação final do TCC2}{13}{16} \\
+        \ganttmilestone{Entrega final}{16}
+
+        % Ligações entre atividades
+        \ganttlink{elem2}{elem3}
+        \ganttlink{elem3}{elem4}
+        \ganttlink{elem4}{elem5}
+        \ganttlink{elem7}{elem8}
+        \ganttlink{elem8}{elem9}
+        \ganttlink{elem9}{elem10}
+        \ganttlink{elem12}{elem13}
+    \end{ganttchart}
+    \legend{Fonte: Elaborado pelo autor (2025)}
+\end{figure}
+
+\textbf{Instruções para personalização do cronograma}:
+\begin{itemize}
+    \item Ajuste o número de semanas conforme o calendário acadêmico do semestre;
+    \item Modifique as atividades de acordo com as etapas do seu projeto;
+    \item Os marcos (\textit{milestones}) indicam entregas importantes --- adapte-os às datas de avaliação;
+    \item As setas entre atividades indicam dependências --- uma atividade só inicia após a conclusão da anterior;
+    \item Utilize o diagrama como ferramenta de acompanhamento: atualize-o a cada reunião com o orientador.
+\end{itemize}
+
+% ---------------------------------------------------------------
+% ELEMENTOS PÓS-TEXTUAIS
+% ---------------------------------------------------------------
+\postextual
+
+% ===============================================================
+% CAPÍTULO 4 - REFERÊNCIAS BIBLIOGRÁFICAS
+% ===============================================================
+% As referências bibliográficas são geradas automaticamente a partir
+% do arquivo bibliografia.bib, seguindo o padrão ABNT (NBR 6023).
+%
+% COMO CITAR no texto:
+%   \cite{chave}         -> (SOBRENOME, ano) — citação indireta
+%   \citeonline{chave}   -> Sobrenome (ano) — citação direta no texto
+%
+% TIPOS DE REFERÊNCIA no arquivo .bib:
+%   @book        -> Livros
+%   @article     -> Artigos de periódicos
+%   @inproceedings -> Artigos em anais de eventos
+%   @mastersthesis -> Dissertações de mestrado
+%   @phdthesis   -> Teses de doutorado
+%   @misc        -> Sites, vídeos e outros materiais
+%   @manual      -> Documentação técnica
+%
+% Veja o arquivo bibliografia.bib para exemplos de cada tipo.
+% ---------------------------------------------------------------
+\bibliography{bibliografia}
+
+% ---------------------------------------------------------------
+% APÊNDICES (se necessário)
+% ---------------------------------------------------------------
+% \begin{apendicesenv}
+% \partapendices
+%
+% \chapter{Nome do Apêndice}
+% \label{ap:apendice1}
+%
+% Conteúdo do apêndice (material elaborado pelo próprio autor).
+%
+% \end{apendicesenv}
+
+% ---------------------------------------------------------------
+% ANEXOS (se necessário)
+% ---------------------------------------------------------------
+% \begin{anexosenv}
+% \partanexos
+%
+% \chapter{Nome do Anexo}
+% \label{an:anexo1}
+%
+% Conteúdo do anexo (material de terceiros).
+%
+% \end{anexosenv}
+
+\end{document}

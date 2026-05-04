@@ -7,31 +7,62 @@
 
 \bibitem[Araújo e Barbosa 2023]{ARAUJO}
 \abntrefinfo{Araújo e Barbosa}{ARAúJO; BARBOSA}{2023}
-{ARAúJO, T.; BARBOSA, P. Reconstructing cryptocurrency processes via markov chains.
+{ARAúJO, T.; BARBOSA, P. Reconstructing cryptocurrency processes via markov
+  chains.
 \emph{arXiv preprint arXiv:2308.07626}, 2023.
 Dispon{\'\i}vel em: \url{https://doi.org/10.48550/arXiv.2308.07626}.}
 
 \bibitem[Blau, Griffith e Whitby 2021]{BENJAMIN}
 \abntrefinfo{Blau, Griffith e Whitby}{BLAU; GRIFFITH; WHITBY}{2021}
-{BLAU, B.~M.; GRIFFITH, T.~G.; WHITBY, R.~J. Inflation and bitcoin: A descriptive time-series analysis.
+{BLAU, B.~M.; GRIFFITH, T.~G.; WHITBY, R.~J. Inflation and bitcoin: A
+  descriptive time-series analysis.
 \emph{Economics Letters}, v.~203, p. 109848, 2021.
 ISSN 0165-1765.
-Dispon{\'\i}vel em: \url{https://www.sciencedirect.com/science/article/pii/S0165176521001257}.}
+Dispon{\'\i}vel em:
+  \url{https://www.sciencedirect.com/science/article/pii/S0165176521001257}.}
 
 \bibitem[Chen 2025]{CHEN}
 \abntrefinfo{Chen}{CHEN}{2025}
-{CHEN, Z. From disruption to integration: Cryptocurrency prices, financial fluctuations, and macroeconomy.
+{CHEN, Z. From disruption to integration: Cryptocurrency prices, financial
+  fluctuations, and macroeconomy.
 \emph{Journal of Risk and Financial Management}, v.~18, n.~7, 2025.
 ISSN 1911-8074.
 Dispon{\'\i}vel em: \url{https://www.mdpi.com/1911-8074/18/7/360}.}
 
 \bibitem[Chuen 2024]{CHUEN}
 \abntrefinfo{Chuen}{CHUEN}{2024}
-{CHUEN, D. L.~K. \emph{Handbook of Digital Currency: Bitcoin, Innovation, Financial Instruments, and Big Data}. San Diego: Academic Press, 2024.}
+{CHUEN, D. L.~K. \emph{Handbook of Digital Currency: Bitcoin, Innovation,
+  Financial Instruments, and Big Data}. San Diego: Academic Press, 2024.}
+
+\bibitem[Dymarski 2011]{Dymarski}
+\abntrefinfo{Dymarski}{DYMARSKI}{2011}
+{DYMARSKI, P. \emph{Hidden Markov Models: Theory and Applications}. 1. ed.
+  Rijeka: IntechOpen, 2011.}
 
 \bibitem[Fisz 1963]{FISZ}
 \abntrefinfo{Fisz}{FISZ}{1963}
-{FISZ, M. \emph{Probability Theory and Mathematical Statistics}. 3rd. ed. New York: John Wiley \& Sons, 1963. Translated by Robert Bartoszyński.}
+{FISZ, M. \emph{Probability Theory and Mathematical Statistics}. 3rd. ed. New
+  York: John Wiley \& Sons, 1963. Translated by Robert Bartoszyński.}
+
+\bibitem[Ghahramani 2001]{Ghahramani}
+\abntrefinfo{Ghahramani}{GHAHRAMANI}{2001}
+{GHAHRAMANI, Z. An introduction to hidden markov models and bayesian networks.
+\emph{International Journal of Pattern Recognition and Artificial
+  Intelligence}, v.~15, 02 2001.}
+
+\bibitem[Jurafsky e Martin 2026]{jm3}
+\abntrefinfo{Jurafsky e Martin}{JURAFSKY; MARTIN}{2026}
+{JURAFSKY, D.; MARTIN, J.~H. \emph{Speech and Language Processing: An
+  Introduction to Natural Language Processing, Computational Linguistics, and
+  Speech Recognition with Language Models}. 3rd. ed. Stanford: [s.n.], 2026.
+  Manuscrito online publicado em 6 de Janeiro, 2026.}
+
+\bibitem[Kuinchtner e Madalozzo 2018]{Kuinchtner2018}
+\abntrefinfo{Kuinchtner e Madalozzo}{KUINCHTNER; MADALOZZO}{2018}
+{KUINCHTNER, D.; MADALOZZO, G.~A. Predição do mercado de ações usando
+  hidden markov model.
+\emph{Universidade de Passo Fundo (UPF) -- Curso de Ciência da Computação},
+  Passo Fundo, RS, 2018.}
 
 \bibitem[Makarov e Schoar 2022]{MAKAROV2022}
 \abntrefinfo{Makarov e Schoar}{MAKAROV; SCHOAR}{2022}
@@ -40,41 +71,58 @@ Dispon{\'\i}vel em: \url{https://www.mdpi.com/1911-8074/18/7/360}.}
 
 \bibitem[Malekinezhad e Rafati 2026]{malekinezhad2026}
 \abntrefinfo{Malekinezhad e Rafati}{MALEKINEZHAD; RAFATI}{2026}
-{MALEKINEZHAD, H.; RAFATI, R. \emph{Markov and Hidden Markov Models for Regime Detection in Cryptocurrency Markets: Evidence from Bitcoin (2024--2026)}. Preprints.org, 2026.
+{MALEKINEZHAD, H.; RAFATI, R. \emph{Markov and Hidden Markov Models for Regime
+  Detection in Cryptocurrency Markets: Evidence from Bitcoin (2024--2026)}.
+  Preprints.org, 2026.
 Preprint, Acesso em: 29 abr. 2026.
 Dispon{\'\i}vel em: \url{https://doi.org/10.20944/preprints202603.0831.v1}.}
 
 \bibitem[Nascimento et al. 2023]{NASCIMENTO}
 \abntrefinfo{Nascimento et al.}{NASCIMENTO et al.}{2023}
-{NASCIMENTO, K. K. F.~d. et al. Extracting rules via markov chains for cryptocurrencies returns forecasting.
+{NASCIMENTO, K. K. F.~d. et al. Extracting rules via markov chains for
+  cryptocurrencies returns forecasting.
 \emph{Computational Economics}, v.~61, n.~3, p. 1095--1114, 2023.
 ISSN 1572-9974.
 Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s10614-022-10237-7}.}
 
 \bibitem[Petukhina, Reule e Härdle 2021]{Petukhina2021}
 \abntrefinfo{Petukhina, Reule e Härdle}{PETUKHINA; REULE; HäRDLE}{2021}
-{PETUKHINA, A.~A.; REULE, R. C.~G.; HäRDLE, W.~K. Rise of the machines? intraday high-frequency trading patterns of cryptocurrencies.
+{PETUKHINA, A.~A.; REULE, R. C.~G.; HäRDLE, W.~K. Rise of the machines?
+  intraday high-frequency trading patterns of cryptocurrencies.
 \emph{The European Journal of Finance}, Routledge, v.~27, n.~1-2, 2021.}
+
+\bibitem[Rabiner 1989]{Rabiner1989}
+\abntrefinfo{Rabiner}{RABINER}{1989}
+{RABINER, L.~R. A tutorial on hidden markov models and selected applications in
+  speech recognition.
+\emph{Proceedings of the IEEE}, v.~77, n.~2, 1989.}
 
 \bibitem[Ross 2010]{ROSS}
 \abntrefinfo{Ross}{ROSS}{2010}
-{ROSS, S.~M. \emph{Introduction to Probability Models}. 10th. ed. San Diego: Academic Press, 2010.
+{ROSS, S.~M. \emph{Introduction to Probability Models}. 10th. ed. San Diego:
+  Academic Press, 2010.
 ISBN 978-0-12-375686-2.}
 
 \bibitem[Silva e Santos 2022]{Silva2022}
 \abntrefinfo{Silva e Santos}{SILVA; SANTOS}{2022}
-{SILVA, J.~C.; SANTOS, M.~A. Aplicação de técnicas formais na validação de sistemas distribuídos.
-\emph{Revista Brasileira de Computação Aplicada}, v.~14, n.~2, p. 45--58, 2022.}
+{SILVA, J.~C.; SANTOS, M.~A. Aplicação de técnicas formais na validação de
+  sistemas distribuídos.
+\emph{Revista Brasileira de Computação Aplicada}, v.~14, n.~2, p. 45--58,
+  2022.}
 
 \bibitem[Silva et al. 2021]{Silva2021}
 \abntrefinfo{Silva et al.}{SILVA et al.}{2021}
-{SILVA, L. P.~Q. et al. Utilizando hmm para previsão de preço e estratégia de investimento em criptomoedas bitcoin. In:  \emph{Anais do 4º Workshop em Blockchain: Teoria, Tecnologias e Aplicações (WBLOCKCHAIN)}. Porto Alegre: SBC, 2021. p. 134--147.}
+{SILVA, L. P.~Q. et al. Utilizando hmm para previsão de preço e estratégia
+  de investimento em criptomoedas bitcoin. In:  \emph{Anais do 4º Workshop em
+  Blockchain: Teoria, Tecnologias e Aplicações (WBLOCKCHAIN)}. Porto Alegre:
+  SBC, 2021. p. 134--147.}
 
 \bibitem[Urquhart 2016]{URQUHART}
 \abntrefinfo{Urquhart}{URQUHART}{2016}
 {URQUHART, A. The inefficiency of bitcoin.
 \emph{Economics Letters}, v.~148, p. 80--82, 2016.
 ISSN 0165-1765.
-Dispon{\'\i}vel em: \url{https://www.sciencedirect.com/science/article/pii/S0165176516303640}.}
+Dispon{\'\i}vel em:
+  \url{https://www.sciencedirect.com/science/article/pii/S0165176516303640}.}
 
 \end{thebibliography}

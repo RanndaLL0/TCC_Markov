@@ -64,7 +64,6 @@
 % INFORMAÇÕES DO DOCUMENTO
 % ---------------------------------------------------------------
 \titulo{Previsão Direcional do Bitcoin em Janelas de Cinco Minutos Utilizando Cadeias de Markov}
-\autor{Felipe Ramos Victor}
 \autor{Kaue Oliveira dos Anjos \and Felipe Ramos Victor}
 \local{São Paulo}
 \data{2026}
@@ -232,7 +231,7 @@ do próximo movimento com desempenho superior a modelos de referência empírico
 especificamente os modelos aleatório e de persistência.
 
 Além disso, postulamos que um Modelo HMM apresentará resultados preditivos superiores
-aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados latentes (não observáveis) \cite{Silva2021}.
+aos das Cadeias de Markov tradicionais, devido à sua capacidade de inferir e modelar estados não observáveis (ocultos) \cite{Silva2021}.
 
 Enquanto a literatura aponta que o Bitcoin e outras criptomoedas exibem dependência
 temporal acentuada em janelas diárias \cite{NASCIMENTO}, este estudo busca
@@ -258,7 +257,7 @@ de referência (aleatório e de persistência) e com o Modelo HMM.
     \item Calcular os retornos logarítmicos da série temporal para extrair as informações de variação e volatilidade;
     \item Estabelecer e aplicar um critério de discretização para representar de maneira classificatória os movimentos direcionais do ativo;
     \item Implementar e treinar modelos de Cadeias de Markov de diferentes ordens, visando identificar a partir de qual ordem a dependência temporal se torna estatisticamente relevante;;
-    \item Desenvolver e treinar um Modelo HMM para inferir a influência de estados latentes no comportamento do preço.
+    \item Desenvolver e treinar um Modelo HMM para inferir a influência de estados ocultos no comportamento do preço.
     \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório e de persistência).
 \end{enumerate}
 
@@ -273,16 +272,18 @@ de referência (aleatório e de persistência) e com o Modelo HMM.
 \section{Referencial teórico}
 \label{sec:referencial}
 
-\section{Bitcoin}
+\subsection{Mercado financeiro e ativos digitais}
 
-\section{Processos Estocásticos e Cadeia de Markov}
+\subsection{Séries temporais financeiras}
+
+\subsection{Processos estocásticos e Cadeias de Markov}
 \label{sec:processos_estocasticos}
 
 Esta seção destina-se a apresentar parte da fundamentação teórica que dará suporte ao desenvolvimento da pesquisa. O texto introduz a noção geral de processos 
 estocásticos e afunila para a apresentação das Cadeias de Markov, modelo este que será adotado nas etapas seguintes do trabalho, compreendendo suas propriedades e 
 aplicações práticas.
 
-\subsection{Eventos elementares e Aleatórios}
+\subsubsection{Eventos elementares e Aleatórios}
 O conceito de evento elementar é a noção primitiva na formulação axiomática da teoria das probabilidades. Para cada problema investigado, deve-se definir 
 previamente o que constitui o resultado mais básico e indivisível do experimento, formando assim o universo de possibilidades, que é denominado conjunto de 
 eventos elementares e denotado por $E$ \cite{FISZ}.
@@ -325,7 +326,7 @@ de dois dados não viciados, então:
 
 Neste caso X pode assumir um número contável de valores $(2 \leq X \leq 12)$, então X é uma variável aleatória discreta.
 
-\subsection{Processos estocásticos}
+\subsubsection{Processos estocásticos}
 Conforme definido por \citeonline{FISZ} e \citeonline{ROSS}, um processo estocástico é uma coleção de variáveis aleatórias parametrizadas por $t$, comumente denotada 
 por $\{X_t, t \in T\}$. O conjunto $T$ é chamado de conjunto de índices do processo e é interpretado como o tempo. Sendo assim, $X_t$ representa o estado em que o 
 processo se encontra no exato instante $t$. A classificação estrutural de um processo estocástico depende diretamente da natureza do seu conjunto de índices $T$. Quando 
@@ -333,7 +334,7 @@ $T$ é um conjunto enumerável, o modelo é categorizado como um processo de tem
 processo é classificado como de tempo contínuo. Por fim, o conjunto que engloba todos os valores possíveis que $X_t$ pode assumir ao longo da evolução do sistema é 
 denominado \textit{espaço de estados} do processo \cite{ROSS}.
 
-\subsection{Cadeias de Markov}
+\subsubsection{Cadeias de Markov}
 Conforme \citeonline{ROSS}, seja $\{X_n, n = 0, 1, 2, \dots\}$ um processo estocástico em que $X_n$ assume valores em um espaço de estados composto por inteiros não negativos. Quando $X_n = i$, 
 diz-se que o processo se encontra no estado $i$ no instante $n$. Supõe-se que, sempre que o processo está no estado $i$, existe uma probabilidade fixa $P_{ij}$ de que 
 o próximo estado seja $j$. Matematicamente, essa condição é expressa por:
@@ -366,6 +367,170 @@ estado (incluindo a possibilidade de permanecer no mesmo estado atual), os eleme
 \begin{equation*}
     P_{ij} \geq 0, \quad i,j \geq 0; \qquad \sum_{j=0}^{\infty} P_{ij} = 1, \quad i = 0, 1, \dots
 \end{equation*}
+
+\subsection{Modelos Ocultos de Markov (HMM)}
+
+Segundo \citeonline{Ghahramani}, o modelo oculto de Markov (HMM) é uma ferramenta utilizada para representar
+distribuições de probabilidades sobre uma sequência de observações dentro de uma série temporal. 
+O objeto observado pode ser um símbolo de um alfabeto discreto, um valor real, um número inteiro ou qualquer 
+outro objeto sobre o qual se possa definir uma distribuição de probabilidade.
+
+Um HMM consiste em dois processos estocásticos: o primeiro é a Cadeia de Markov, caracterizada por estados e 
+probabilidades de transição, onde esses estados não são visíveis externamente (ou seja, são ocultos) e o segundo é um 
+processo estocástico que produz emissões observáveis atreladas a cada um dos estados \cite{Dymarski}.
+
+Os HMMs são comumente utilizados para a análise e observação de séries temporais em diferentes contextos. São aplicados na área de biologia
+molecular, reconhecimento de fala, visão computacional, dentre outras áreas \cite{Dymarski}. Neste trabalho, utilizaremos um modelo HMM aplicado ao setor financeiro,
+mais especificamente voltado aos ativos digitais (Bitcoin).
+
+Para compreender a aplicação prática do HMM, é necessário detalhar a relação entre os dados visíveis (emissões observáveis)
+e os estados ocultos que o sistema infere de maneira indireta.
+\subsubsection{Estados Ocultos e Observáveis}
+
+Em um Modelo Oculto de Markov (HMM), o modelo é categorizada em dois conjuntos fundamentais,
+os estados ocultos e as observações (ou estados observáveis). Os estados observáveis correspondem aos dados empíricos extraídos de maneira 
+direta da série temporal, refletindo as medições quantificáveis da realidade. Em contrapartida, os estados ocultos representam a dinâmica 
+interna e estocástica do sistema. Embora sejam invisíveis ao observador externo, esses estados ocultos governam o comportamento do modelo e 
+influenciam diretamente a distribuição de probabilidade responsável por gerar os retornos da série temporal \cite{Dymarski}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{HMM_Urna.png} 
+    \caption{Modelo ilustrativo para a generalização dos estados.}
+    \fonte{\cite{Rabiner1989}}
+    \label{fig:hmm_exemplo}
+\end{figure}
+
+Podemos entender melhor a dinâmica entre os diferentes estados através do exemplo ilustrado na Figura \ref{fig:hmm_exemplo}.
+Suponhamos que temos uma sequência observada de bolas coloridas que são sorteadas em diferentes momentos. 
+Nossos estados observáveis são as cores das bolas que conseguimos ver sair, no exemplo ilustrado, 
+verde (\textit{GREEN}), azul (\textit{BLUE}), vermelho (\textit{RED}) e amarelo (\textit{YELLOW}), formando a sequência 
+de observações $O$.
+
+Nós sabemos que a cor da bola sorteada é influenciada de maneira indireta pela urna da qual ela foi 
+retirada (Urna 1, Urna 2, \dots, Urna $N$). Como a urna escolhida a cada passo não é registrada diretamente na 
+nossa sequência de observações (nós enxergamos apenas as cores das bolas sorteadas), essas urnas representam os 
+estados ocultos do nosso sistema, sendo as responsáveis por emitir as probabilidades de observarmos cada
+cor (representadas pelas funções de emissão $P(COR) = b_n(m)$).
+
+Compreendido a dinamica intuitiva dos estados, a proxima etapa se consiste em formalizar os componentes principais que
+definem um HMM.
+
+\subsubsection{Componentes do modelo HMM}
+
+O Modelo Oculto de Markov (HMM) possui características herdadas de outros processos estocásticos, como a Cadeia de Markov.
+Formalmente, conforme definido por \citeonline{Kuinchtner2018}, o HMM é caracterizado pelos seguintes componentes:
+
+\begin{itemize}
+    \item $N$, que representa o número de estados ocultos no modelo;
+    
+    \item $M = \{m_1, m_2, \dots, m_n\}$, que representa o conjunto de observações possíveis (símbolos observáveis), 
+    onde estes dependem dos estados. Cada observação possui uma probabilidade distinta associada a cada estado;
+
+    \item Uma matriz de transição de 
+    estados $A = \{a_{ij}\}$, onde $a_{ij} = P(q_{t+1} = S_j \mid q_t = S_i) \ \forall \ i,j = 1, 2, \dots, N$, 
+    exemplificada na Equação \ref{a_matriz}:
+
+    \begin{equation}
+        A = \begin{pmatrix}
+            a_{i \to i} & a_{i \to j} \\
+            a_{j \to i} & a_{j \to j}
+        \end{pmatrix}
+        \label{a_matriz}
+    \end{equation}
+
+    \item Uma matriz de probabilidade de emissão $B$, que representa a distribuição probabilística da emissão de um estado, 
+    exemplificada na Equação \ref{b_matriz}, sendo esta a matriz que interliga os estados ocultos aos estados observáveis:
+
+    \begin{equation}
+        B = \begin{pmatrix}
+            b_i(m_1) & b_i(m_2) & b_i(m_3) \\
+            b_j(m_1) & b_j(m_2) & b_j(m_3)
+        \end{pmatrix}
+        \label{b_matriz}
+    \end{equation}
+
+    \item Um vetor $\pi$, que representa a distribuição de probabilidade inicial para cada um dos estados do sistema, 
+    exemplificado na Equação \ref{pi_matriz}:
+
+    \begin{equation}
+        \pi = \begin{pmatrix}
+            \pi_i \\
+            \pi_j
+        \end{pmatrix}
+        \label{pi_matriz}
+    \end{equation}
+
+    \item $\lambda$, que representa o próprio modelo de forma compactada, comumente denotado por $\lambda = (A, B, \pi)$.
+\end{itemize}
+
+A simples definição desses componentes não é suficiente para a análise preditiva, é preciso que o modelo seja capaz de interagir 
+com os dados reais. Isso nos leva aos três desafios operacionais que permitem ao HMM realizar inferências e aprendizado.
+
+\subsubsection{Avaliação, Decodificação e Aprendizado}
+
+Segundo \citeonline{Rabiner1989}, para que os Modelos Ocultos de Markov (HMM) sejam úteis em aplicações reais, é necessário 
+solucionar três problemas fundamentais, que se apresentam da seguinte forma:
+
+\begin{itemize}
+    \item \textbf{Problema 1 (Avaliação):} Dada uma sequência de observações $O={O_1 O_2 \dots O_t}$ e um 
+    modelo $\lambda = (A, B, \pi)$, como calculamos eficientemente $P(O|\lambda)$, isto é, a probabilidade
+    de ocorrência da sequência de observações dado o modelo? \cite{Rabiner1989}
+
+    O primeiro problema apresenta-se como um problema de avaliação, aonde dada uma sequência de observações, como 
+    calcular a probabilidade de ela ter sido produzida pelo modelo? Esse problema também pode ser analisado pela 
+    perspectiva de seleção de modelos, em que se avaliam diferentes modelos com o objetivo de 
+    identificar qual obtém a maior probabilidade de ter gerado as observações fornecidas.
+
+
+    \item \textbf{Problema 2 (Decodificação):} Dada a sequência de observações $O={O_1 O_2 \dots O_t}$, e o modelo $\lambda = (A, B, \pi)$, 
+    como escolhemos uma sequência de estados correspondente $Q={q_1 q_2 \dots q_t}$ que seja ótima? Ou seja, que maximize a probabilidade
+    da ocorrência da sequência observada. \cite{Rabiner1989}
+
+    O segundo problema representa aquilo que buscamos de fato ao utilizar um modelo treinado HMM. Fundamentalmente, 
+    o objetivo em um HMM é descobrir qual é a sequência de estados ocultos que melhor explica (maximiza a probabilidade de) termos 
+    obtido a sequência observada $O$.
+
+    \item \textbf{Problema 3 (Aprendizado):} Como ajustamos os parâmetros do modelo $\lambda = (A, B, \pi)$ para maximizar $P(O|\lambda)$? \cite{Rabiner1989}
+    
+    O Problema 3 refere-se ao treinamento do HMM, no qual buscamos otimizar os parâmetros do modelo $\lambda = (A, B, \pi)$ 
+    para descrever da melhor forma possível como uma sequência de observações é gerada. Esse problema é fundamental pois nos permite 
+    adaptar o modelo aos dados reais e, assim, otimizar suas predições.
+
+\end{itemize}
+
+As soluções para os problemas descritos são resolvidas através de algoritmos fundamentados em programação dinâmica,
+como os algoritmos \textit{Forward}, \textit{Viterbi} e \textit{Baum-Welch}. O uso destes algoritmos torna o HMM 
+uma solução computacionalmente viável, a subseção a seguir é dedicada às especificidades de cada um desses algoritmos e à sua 
+utilidade na estrutura do modelo.
+
+\subsubsection{Algoritmos clássicos}
+
+\paragraph{Algoritmo \textit{Forward}}
+
+O algoritmo \textit{Forward} é utilizado para a resolução do primeiro problema descrito na seção anterior (Avaliação). Ele utiliza programação dinâmica, empregando uma tabela para armazenar 
+valores intermediários conforme constrói a probabilidade da sequência de observações. 
+O algoritmo calcula a probabilidade de obtermos aquela observação somando, de maneira eficiente, as probabilidades de todos os caminhos de estados 
+ocultos possíveis que poderiam gerar aquela sequência de estados observados \cite{jm3}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Forward.png} 
+    \caption{Representacao do processo do algoritmo \textit{Forward} para uma sequência de tres observacoes}
+    \fonte{\cite{jm3}}
+    \label{fig:diagrama_forward}
+\end{figure}
+
+\paragraph{Algoritmo de Viterbi}
+
+\paragraph{Algoritmo de Baum-Welch}
+
+\subsubsection{Aplicações de HMM em mercados financeiros e detecção de regimes}
+
+\subsection{Discretização e representação simbólica de séries temporais}
+
+\subsection{Avaliação de modelos preditivos em séries temporais}
+
 
 % ---------------------------------------------------------------
 \section{Metodologia da pesquisa bibliográfica}
