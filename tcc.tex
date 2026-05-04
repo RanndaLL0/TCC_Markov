@@ -243,6 +243,7 @@ se torna estatisticamente relevante para a previsão.
 % ---------------------------------------------------------------
 \section{Objetivo}
 \label{sec:objetivo}
+Esta seção apresenta as diretrizes que norteiam este trabalho, detalhando o propósito central do estudo e os objetivos secundários traçados para o seu alcance.
 
 \subsection{Objetivo principal}
 
@@ -261,83 +262,6 @@ de referência (aleatório e de persistência) e com o Modelo HMM.
     \item Avaliar e comparar o desempenho preditivo dos modelos desenvolvidos em relação aos modelos empíricos de referência (aleatório e de persistência).
 \end{enumerate}
 
-\vspace{0.3cm}
-\noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{%
-\textbf{Orientação sobre citações (ABNT NBR 10520:2023)}
-
-\vspace{0.2cm}
-O aluno deve \textbf{priorizar citações indiretas} (paráfrases), nas quais a ideia do autor é reescrita com as próprias palavras. Citações diretas (transcrições literais) \textbf{não são recomendadas}, exceto quando o texto original for insubstituível --- por exemplo, definições consagradas, leis, normas técnicas ou trechos cuja reformulação alteraria o sentido.
-
-\vspace{0.2cm}
-\textbf{Citação indireta} (recomendada) --- o autor interpreta e reescreve a ideia:
-
-\vspace{0.1cm}
-\textit{Exemplo 1 --- sistema autor-data entre parênteses:}\\
-A definição clara do problema é considerada um fator determinante para o sucesso de qualquer pesquisa na área de Computação \cite{Wazlawick2020}.
-
-\vspace{0.1cm}
-\textit{Exemplo 2 --- autor como parte do texto:}\\
-Para \citeonline{Pressman2016}, a escolha de uma metodologia adequada impacta diretamente na qualidade dos resultados obtidos em projetos de software.
-
-\vspace{0.2cm}
-\textbf{Citação direta curta} (até 3 linhas, apenas quando indispensável) --- entre aspas, com indicação de página:
-
-\vspace{0.1cm}
-Segundo \citeonline[p.~42]{Wazlawick2020}, ``a formulação do problema deve ser expressa de forma clara, objetiva e delimitada, evitando ambiguidades que possam comprometer o escopo da pesquisa''.
-
-\vspace{0.2cm}
-\textbf{Citação direta longa} (mais de 3 linhas, apenas quando indispensável) --- recuo de 4\,cm, fonte menor, sem aspas:
-
-\begin{citacao}
-A revisão bibliográfica não consiste em simplesmente listar os trabalhos encontrados, mas em analisá-los criticamente, identificando convergências, divergências e lacunas que justifiquem a realização de uma nova pesquisa \cite[p.~87]{Wazlawick2020}.
-\end{citacao}
-
-\textbf{Resumo}: use citações indiretas como regra. Reserve a citação direta para casos excepcionais em que a transcrição literal seja realmente necessária.
-}}
-
-% ---------------------------------------------------------------
-\section{Justificativa}
-\label{sec:justificativa}
-
-Explicite por que resolver esse problema é importante. A justificativa deve abordar:
-
-\begin{itemize}
-    \item \textbf{Relevância acadêmica}: como este trabalho contribui para o avanço do conhecimento na área;
-    \item \textbf{Relevância prática/profissional}: quais benefícios práticos a solução trará para usuários, organizações ou a sociedade;
-    \item \textbf{Lacuna identificada}: o que ainda não foi resolvido ou explorado suficientemente pelos trabalhos existentes.
-\end{itemize}
-
-Mostre que o trabalho não é apenas um texto sobre um tema popular, mas sim uma proposta que visa preencher uma lacuna real e contribuir de forma significativa para a área.
-
-% ---------------------------------------------------------------
-\section{Objetivo}
-\label{sec:objetivo}
-
-Os objetivos definem o que o trabalho pretende alcançar. Devem ser claros, mensuráveis e diretamente relacionados ao problema identificado.
-
-\subsection{Objetivo principal}
-
-O objetivo principal deve ser \textbf{único} e sintetizar o propósito central do trabalho em uma frase direta. Ele deve responder à pergunta: \textit{o que este trabalho pretende resolver ou alcançar?}
-
-Exemplo: \textit{Desenvolver um sistema web para gerenciamento de tarefas acadêmicas que permita aos estudantes organizar suas atividades de forma colaborativa.}
-
-\textbf{Dica}: utilize verbos no infinitivo como \textit{desenvolver}, \textit{analisar}, \textit{propor}, \textit{avaliar}, \textit{implementar}, \textit{comparar}, entre outros. Evite verbos vagos como \textit{estudar} ou \textit{entender}.
-
-\subsection{Objetivos secundários}
-
-Os objetivos secundários são desdobramentos do objetivo principal. 
-Eles descrevem as etapas ou ações necessárias para atingir o objetivo principal. Devem ser mensuráveis e verificáveis.
-
-\begin{enumerate}
-    \item Realizar levantamento bibliográfico sobre [tema específico];
-    \item Identificar e analisar os requisitos do sistema/solução proposta;
-    \item Projetar a arquitetura da solução com base nos requisitos levantados;
-    \item Implementar um protótipo funcional da solução proposta;
-    \item Validar a solução por meio de [testes, métricas, estudo de caso, etc.].
-\end{enumerate}
-
-\textbf{Atenção}: cada objetivo secundário deve contribuir diretamente para o alcance do objetivo principal. Evite listar objetivos que não tenham relação clara com o problema.
-
 % ===============================================================
 % CAPÍTULO 2 - REVISÃO BIBLIOGRÁFICA
 % ===============================================================
@@ -350,6 +274,98 @@ Eles descrevem as etapas ou ações necessárias para atingir o objetivo princip
 \label{sec:referencial}
 
 \section{Bitcoin}
+
+\section{Processos Estocásticos e Cadeia de Markov}
+\label{sec:processos_estocasticos}
+
+Esta seção destina-se a apresentar parte da fundamentação teórica que dará suporte ao desenvolvimento da pesquisa. O texto introduz a noção geral de processos 
+estocásticos e afunila para a apresentação das Cadeias de Markov, modelo este que será adotado nas etapas seguintes do trabalho, compreendendo suas propriedades e 
+aplicações práticas.
+
+\subsection{Eventos elementares e Aleatórios}
+O conceito de evento elementar é a noção primitiva na formulação axiomática da teoria das probabilidades. Para cada problema investigado, deve-se definir 
+previamente o que constitui o resultado mais básico e indivisível do experimento, formando assim o universo de possibilidades, que é denominado conjunto de 
+eventos elementares e denotado por $E$ \cite{FISZ}.
+
+Para ilustrar \citeonline{FISZ}, fornece o exemplo do lançamento de um dado de seis faces. Pode-se denotar a ocorrência de uma face específica i 
+(onde $1 \leq i \leq 6$) com a notação $e_i$. Nesse cenário, cada resultado individual do dado é um evento elementar, tal que $e_i \in E$.
+
+A partir da estrutura de $E$, estabelece um conjunto $Z$ formado por subconjuntos de eventos elementares de $E$. Esse conjunto $Z$ é denominado campo de Borel, 
+e os elementos que o compõem são chamados de eventos aleatórios desde que a estrutura de Z atenda às seguintes propriedades \cite{FISZ}:
+
+\begin{enumerate}
+    \item O campo $Z$ possui como um de seus elementos o próprio conjunto $E$ em sua totalidade (caracterizando o evento certo).
+    \item O campo $Z$ possui como um de seus elementos o conjunto vazio $\emptyset$ (caracterizando o evento impossível).
+    \item Se um número finito ou enumerável de eventos $A_1, A_2, \dots A_n \in Z$, então a sua união (ou alternativa) também pertence a Z.
+    \item Se os eventos $A_1$ e $A_2$ pertencem a $Z$, então a sua diferença ($A_1 - A_2$) também pertence a $Z$.
+    \item Se um número finito ou enumerável de eventos $A_1, A_2, \dots A_n \in Z$, então o seu produto (ou interseção) também pertence a Z.
+\end{enumerate}
+
+Como observado por \citeonline{FISZ} a conjugação das propriedades 1 e 4 gera uma consequência: evento complementar. Como o conjunto universo E pertence a $Z$ (Propriedade 1) 
+e o campo é fechado para a diferença entre dois de seus elementos (Propriedade 4), então nota-se que a diferença $E - A$ também pertence a $Z$. Dessa forma, garante-se que, 
+se um determinado evento pertence ao campo de Borel, o seu exato oposto (o seu complemento) também será, obrigatoriamente, um evento aleatório.
+
+Um exemplo mais prático de variáveis a aleatórias demonstrado por \citeonline{ROSS}, em que nosso interesse está na soma da rolagem de dois dados ser igual a 7. Esse valor de
+interesse é formalmente uma função real de valor único definida sobre o espaço amostral que é uma variável aleatória. Seja $X$ uma variável aleatória definida como a soma
+de dois dados não viciados, então:
+
+\begin{align*}
+    P(X = 2)  &= P(\{(1,1)\}) = \frac{1}{36} \\
+    P(X = 3)  &= P(\{(1,2), (2,1)\}) = \frac{2}{36} \\
+    P(X = 4)  &= P(\{(1,3), (2,2), (3,1)\}) = \frac{3}{36} \\
+    P(X = 5)  &= P(\{(1,4), (2,3), (3,2), (4,1)\}) = \frac{4}{36} \\
+    P(X = 6)  &= P(\{(1,5), (2,4), (3,3), (4,2), (5,1)\}) = \frac{5}{36} \\
+    P(X = 7)  &= P(\{(1,6), (2,5), (3,4), (4,3), (5,2), (6,1)\}) = \frac{6}{36} \\
+    P(X = 8)  &= P(\{(2,6), (3,5), (4,4), (5,3), (6,2)\}) = \frac{5}{36} \\
+    P(X = 9)  &= P(\{(3,6), (4,5), (5,4), (6,3)\}) = \frac{4}{36} \\
+    P(X = 10) &= P(\{(4,6), (5,5), (6,4)\}) = \frac{3}{36} \\
+    P(X = 11) &= P(\{(5,6), (6,5)\}) = \frac{2}{36} \\
+    P(X = 12) &= P(\{(6,6)\}) = \frac{1}{36}
+\end{align*}
+
+Neste caso X pode assumir um número contável de valores $(2 \leq X \leq 12)$, então X é uma variável aleatória discreta.
+
+\subsection{Processos estocásticos}
+Conforme definido por \citeonline{FISZ} e \citeonline{ROSS}, um processo estocástico é uma coleção de variáveis aleatórias parametrizadas por $t$, comumente denotada 
+por $\{X_t, t \in T\}$. O conjunto $T$ é chamado de conjunto de índices do processo e é interpretado como o tempo. Sendo assim, $X_t$ representa o estado em que o 
+processo se encontra no exato instante $t$. A classificação estrutural de um processo estocástico depende diretamente da natureza do seu conjunto de índices $T$. Quando 
+$T$ é um conjunto enumerável, o modelo é categorizado como um processo de tempo discreto. Por outro lado, se $T$ for um intervalo contínuo na reta dos números reais, o 
+processo é classificado como de tempo contínuo. Por fim, o conjunto que engloba todos os valores possíveis que $X_t$ pode assumir ao longo da evolução do sistema é 
+denominado \textit{espaço de estados} do processo \cite{ROSS}.
+
+\subsection{Cadeias de Markov}
+Conforme \citeonline{ROSS}, seja $\{X_n, n = 0, 1, 2, \dots\}$ um processo estocástico em que $X_n$ assume valores em um espaço de estados composto por inteiros não negativos. Quando $X_n = i$, 
+diz-se que o processo se encontra no estado $i$ no instante $n$. Supõe-se que, sempre que o processo está no estado $i$, existe uma probabilidade fixa $P_{ij}$ de que 
+o próximo estado seja $j$. Matematicamente, essa condição é expressa por:
+
+\begin{equation}
+    P(X_{n+1} = j \mid X_n = i, X_{n-1} = i_{n-1}, \dots, X_1 = i_1, X_0 = i_0) = P_{ij}
+\end{equation}
+
+Um processo estocástico que satisfaz a equação para todos os estados $i_0, i_1, \dots, i_{n-1}, i, j$ e para todo instante $n \geq 0$ é denominado Cadeia de Markov \cite{ROSS}. 
+Em outras palavras, o estado futuro $X_{n+1}$ é condicionalmente independente de todo o histórico passado do processo, dependendo exclusivamente do estado presente 
+$X_n$.
+
+As probabilidades de transição $P_{ij}$ podem ser organizadas em uma matriz $\mathbf{P}$ \cite{ROSS}, estruturada da seguinte forma:
+
+\begin{equation*}
+\mathbf{P} = \begin{pmatrix}
+    P_{00} & P_{01} & P_{02} & \cdots \\
+    P_{10} & P_{11} & P_{12} & \cdots \\
+    \vdots & \vdots & \vdots & \ddots \\
+    P_{i0} & P_{i1} & P_{i2} & \cdots \\
+    \vdots & \vdots & \vdots & \ddots
+\end{pmatrix}
+\end{equation*}
+
+\vspace{0.5cm}
+
+Como essas probabilidades representam a chance de transição de um estado para outro, e considerando que o processo obrigatoriamente fará uma transição para algum 
+estado (incluindo a possibilidade de permanecer no mesmo estado atual), os elementos da matriz devem satisfazer as seguintes condições:
+
+\begin{equation*}
+    P_{ij} \geq 0, \quad i,j \geq 0; \qquad \sum_{j=0}^{\infty} P_{ij} = 1, \quad i = 0, 1, \dots
+\end{equation*}
 
 % ---------------------------------------------------------------
 \section{Metodologia da pesquisa bibliográfica}

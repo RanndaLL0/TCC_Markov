@@ -29,6 +29,10 @@ Dispon{\'\i}vel em: \url{https://www.mdpi.com/1911-8074/18/7/360}.}
 \abntrefinfo{Chuen}{CHUEN}{2024}
 {CHUEN, D. L.~K. \emph{Handbook of Digital Currency: Bitcoin, Innovation, Financial Instruments, and Big Data}. San Diego: Academic Press, 2024.}
 
+\bibitem[Fisz 1963]{FISZ}
+\abntrefinfo{Fisz}{FISZ}{1963}
+{FISZ, M. \emph{Probability Theory and Mathematical Statistics}. 3rd. ed. New York: John Wiley \& Sons, 1963. Translated by Robert Bartoszyński.}
+
 \bibitem[Makarov e Schoar 2022]{MAKAROV2022}
 \abntrefinfo{Makarov e Schoar}{MAKAROV; SCHOAR}{2022}
 {MAKAROV, I.; SCHOAR, A. Cryptocurrencies and decentralized finance (defi).
@@ -52,9 +56,10 @@ Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s10614-022-10237-7}.}
 {PETUKHINA, A.~A.; REULE, R. C.~G.; HäRDLE, W.~K. Rise of the machines? intraday high-frequency trading patterns of cryptocurrencies.
 \emph{The European Journal of Finance}, Routledge, v.~27, n.~1-2, 2021.}
 
-\bibitem[Pressman e Maxim 2016]{Pressman2016}
-\abntrefinfo{Pressman e Maxim}{PRESSMAN; MAXIM}{2016}
-{PRESSMAN, R.~S.; MAXIM, B.~R. \emph{Engenharia de Software: uma abordagem profissional}. 8. ed. Porto Alegre: McGraw-Hill, 2016.}
+\bibitem[Ross 2010]{ROSS}
+\abntrefinfo{Ross}{ROSS}{2010}
+{ROSS, S.~M. \emph{Introduction to Probability Models}. 10th. ed. San Diego: Academic Press, 2010.
+ISBN 978-0-12-375686-2.}
 
 \bibitem[Silva e Santos 2022]{Silva2022}
 \abntrefinfo{Silva e Santos}{SILVA; SANTOS}{2022}
@@ -71,9 +76,5 @@ Dispon{\'\i}vel em: \url{https://doi.org/10.1007/s10614-022-10237-7}.}
 \emph{Economics Letters}, v.~148, p. 80--82, 2016.
 ISSN 0165-1765.
 Dispon{\'\i}vel em: \url{https://www.sciencedirect.com/science/article/pii/S0165176516303640}.}
-
-\bibitem[Wazlawick 2020]{Wazlawick2020}
-\abntrefinfo{Wazlawick}{WAZLAWICK}{2020}
-{WAZLAWICK, R.~S. \emph{Metodologia de Pesquisa para Ciência da Computação}. 3. ed. Rio de Janeiro: Elsevier, 2020.}
 
 \end{thebibliography}
